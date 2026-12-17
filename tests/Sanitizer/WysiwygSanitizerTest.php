@@ -103,6 +103,15 @@ final class WysiwygSanitizerTest extends TestCase
         self::assertSame('', WysiwygSanitizer::clean('<div class="gallery"><p>vide</p></div>'));
     }
 
+    public function testReplacesEmDashInTextAndAttributes(): void
+    {
+        $dash = "\u{2014}";
+        $clean = WysiwygSanitizer::clean('<p>Un '.$dash.' mot</p><img src="/a.jpg" alt="Photo '.$dash.' large">');
+
+        self::assertSame('<p>Un - mot</p><img src="/a.jpg" alt="Photo - large">', $clean);
+        self::assertStringNotContainsString($dash, $clean);
+    }
+
     public function testPreservesUtf8AndClearsEmptyDocument(): void
     {
         self::assertStringContainsString('Éditorial', WysiwygSanitizer::clean('<p>Éditorial</p>'));

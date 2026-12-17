@@ -89,7 +89,9 @@ final class WysiwygSanitizer
         foreach (iterator_to_array($body->childNodes) as $child) {
             if ($child instanceof \DOMElement) {
                 self::sanitizeElement($child);
-            } elseif (!$child instanceof \DOMText) {
+            } elseif ($child instanceof \DOMText) {
+                $child->nodeValue = self::withoutEmDash($child->nodeValue);
+            } else {
                 $child->parentNode?->removeChild($child);
             }
         }
@@ -130,7 +132,9 @@ final class WysiwygSanitizer
         foreach (iterator_to_array($element->childNodes) as $child) {
             if ($child instanceof \DOMElement) {
                 self::sanitizeElement($child);
-            } elseif (!$child instanceof \DOMText) {
+            } elseif ($child instanceof \DOMText) {
+                $child->nodeValue = self::withoutEmDash($child->nodeValue);
+            } else {
                 $child->parentNode?->removeChild($child);
             }
         }
@@ -614,9 +618,14 @@ final class WysiwygSanitizer
         }
     }
 
+    private static function withoutEmDash(string $value): string
+    {
+        return str_replace("\u{2014}", '-', $value);
+    }
+
     private static function plain(string $value, int $limit): string
     {
-        $value = trim(preg_replace('/\s+/', ' ', $value) ?? '');
+        $value = trim(preg_replace('/\s+/', ' ', self::withoutEmDash($value)) ?? '');
         if ($value === '') {
             return '';
         }

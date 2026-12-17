@@ -18,7 +18,8 @@ export function sanitize(html) {
   const doc = new DOMParser().parseFromString(`<body>${source}</body>`, 'text/html')
   ;[...doc.body.childNodes].forEach((node) => {
     if (node.nodeType === Node.ELEMENT_NODE) sanitizeElement(node)
-    else if (node.nodeType !== Node.TEXT_NODE) node.remove()
+    else if (node.nodeType === Node.TEXT_NODE) node.nodeValue = withoutEmDash(node.nodeValue)
+    else node.remove()
   })
   const clean = doc.body.innerHTML.trim()
   if (/^(?:<p>(?:<br\s*\/?>|&nbsp;|\s)*<\/p>\s*)+$/i.test(clean)) return ''
@@ -51,7 +52,8 @@ function sanitizeElement(element) {
 
   ;[...element.childNodes].forEach((child) => {
     if (child.nodeType === Node.ELEMENT_NODE) sanitizeElement(child)
-    else if (child.nodeType !== Node.TEXT_NODE) child.remove()
+    else if (child.nodeType === Node.TEXT_NODE) child.nodeValue = withoutEmDash(child.nodeValue)
+    else child.remove()
   })
 
   if (!ALLOWED.has(tag)) {
@@ -323,8 +325,14 @@ function isColor(value) {
   return ['black', 'white', 'inherit', 'currentcolor', 'transparent'].includes(color)
 }
 
+const EM_DASH = String.fromCharCode(0x2014)
+
+export function withoutEmDash(value) {
+  return String(value || '').replaceAll(EM_DASH, '-')
+}
+
 function plain(value, limit) {
-  const text = (value || '').replace(/\s+/g, ' ').trim()
+  const text = withoutEmDash(value).replace(/\s+/g, ' ').trim()
   return [...text].slice(0, limit).join('')
 }
 

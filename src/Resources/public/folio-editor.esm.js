@@ -1,4 +1,4 @@
-const nt = {
+const lt = {
   bold: '<path d="M7 5.5h6.2a3.2 3.2 0 0 1 0 6.4H7z"/><path d="M7 11.9h7.2a3.3 3.3 0 0 1 0 6.6H7z"/>',
   italic: '<path d="M15 5H9"/><path d="M15 19H9"/><path d="M14 5 10 19"/>',
   underline: '<path d="M7 4.5v6.2a5 5 0 0 0 10 0V4.5"/><path d="M6 19.5h12"/>',
@@ -43,10 +43,10 @@ const nt = {
   type: '<path d="M5 6h14"/><path d="M12 6v12"/>',
   external: '<path d="M10 6H6v12h12v-4"/><path d="M13 5h6v6"/><path d="M19 5 11 13"/>'
 };
-function rt(t) {
-  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nt[t] || ""}</svg>`;
+function ct(t) {
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lt[t] || ""}</svg>`;
 }
-const Q = {
+const j = {
   fr: {
     canvas: "Zone d’édition",
     toolbar: "Mise en forme",
@@ -290,11 +290,11 @@ const Q = {
     insert: "Insert below"
   }
 };
-function lt(t, e) {
+function ut(t, e) {
   var o;
-  return ((o = Q[t]) == null ? void 0 : o[e]) || Q.fr[e] || e;
+  return ((o = j[t]) == null ? void 0 : o[e]) || j.fr[e] || e;
 }
-const ct = /* @__PURE__ */ new Set([
+const ht = /* @__PURE__ */ new Set([
   "script",
   "style",
   "noscript",
@@ -309,7 +309,7 @@ const ct = /* @__PURE__ */ new Set([
   "link",
   "svg",
   "math"
-]), ut = /* @__PURE__ */ new Set([
+]), dt = /* @__PURE__ */ new Set([
   "p",
   "br",
   "h1",
@@ -345,48 +345,48 @@ const ct = /* @__PURE__ */ new Set([
   "div",
   "button",
   "iframe"
-]), ht = /* @__PURE__ */ new Set(["p", "h1", "h2", "h3", "h4", "blockquote", "li", "td", "th"]);
-function w(t) {
+]), pt = /* @__PURE__ */ new Set(["p", "h1", "h2", "h3", "h4", "blockquote", "li", "td", "th"]);
+function C(t) {
   if (!t || !t.trim()) return "";
   const e = t.length > 5e5 ? t.slice(0, 5e5) : t, o = new DOMParser().parseFromString(`<body>${e}</body>`, "text/html");
   [...o.body.childNodes].forEach((a) => {
-    a.nodeType === Node.ELEMENT_NODE ? j(a) : a.nodeType !== Node.TEXT_NODE && a.remove();
+    a.nodeType === Node.ELEMENT_NODE ? G(a) : a.nodeType === Node.TEXT_NODE ? a.nodeValue = w(a.nodeValue) : a.remove();
   });
   const i = o.body.innerHTML.trim();
   return /^(?:<p>(?:<br\s*\/?>|&nbsp;|\s)*<\/p>\s*)+$/i.test(i) ? "" : i;
 }
-function dt(t) {
-  return w(t).replace(/>(\s*)</g, `>
+function ft(t) {
+  return C(t).replace(/>(\s*)</g, `>
 <`);
 }
-function j(t) {
+function G(t) {
   var a;
   let e = t.tagName.toLowerCase();
-  if (ct.has(e)) {
+  if (ht.has(e)) {
     t.remove();
     return;
   }
   if (e === "font") {
     const s = t.getAttribute("color") || "";
-    t = D(t, "span"), K(s) && t.setAttribute("style", `color: ${s}`), e = "span";
+    t = I(t, "span"), X(s) && t.setAttribute("style", `color: ${s}`), e = "span";
   }
   const o = { b: "strong", i: "em", strike: "s", del: "s", h5: "h4", h6: "h4" };
-  if (o[e] && (t = D(t, o[e]), e = o[e]), [...t.childNodes].forEach((s) => {
-    s.nodeType === Node.ELEMENT_NODE ? j(s) : s.nodeType !== Node.TEXT_NODE && s.remove();
-  }), !ut.has(e)) {
-    I(t);
+  if (o[e] && (t = I(t, o[e]), e = o[e]), [...t.childNodes].forEach((s) => {
+    s.nodeType === Node.ELEMENT_NODE ? G(s) : s.nodeType === Node.TEXT_NODE ? s.nodeValue = w(s.nodeValue) : s.remove();
+  }), !dt.has(e)) {
+    B(t);
     return;
   }
   const i = e === "div" && (t.getAttribute("class") || "").split(/\s+/).includes("gallery");
-  if (e === "div" && !i && ((a = t.parentElement) == null ? void 0 : a.tagName.toLowerCase()) !== "li" && (t = D(t, "p"), e = "p"), pt(t, e), ft(t, e)) {
-    e === "iframe" || e === "button" ? t.remove() : I(t);
+  if (e === "div" && !i && ((a = t.parentElement) == null ? void 0 : a.tagName.toLowerCase()) !== "li" && (t = I(t, "p"), e = "p"), bt(t, e), mt(t, e)) {
+    e === "iframe" || e === "button" ? t.remove() : B(t);
     return;
   }
-  e === "span" && t.attributes.length === 0 && I(t);
+  e === "span" && t.attributes.length === 0 && B(t);
 }
-function pt(t, e) {
-  var z;
-  const o = t.getAttribute("style"), i = t.getAttribute("href"), a = t.getAttribute("src"), s = t.getAttribute("alt"), n = t.getAttribute("title"), r = t.getAttribute("width"), l = t.getAttribute("height"), u = t.getAttribute("target"), O = t.getAttribute("colspan"), _ = t.getAttribute("rowspan"), d = {
+function bt(t, e) {
+  var Q;
+  const o = t.getAttribute("style"), i = t.getAttribute("href"), a = t.getAttribute("src"), s = t.getAttribute("alt"), n = t.getAttribute("title"), r = t.getAttribute("width"), l = t.getAttribute("height"), u = t.getAttribute("target"), O = t.getAttribute("colspan"), N = t.getAttribute("rowspan"), d = {
     type: t.getAttribute("data-type"),
     checked: t.getAttribute("data-checked"),
     align: t.getAttribute("data-align"),
@@ -398,61 +398,61 @@ function pt(t, e) {
     decorative: t.getAttribute("data-decorative"),
     layout: t.getAttribute("data-layout"),
     lightbox: t.getAttribute("data-lightbox")
-  }, y = t.getAttribute("class"), at = t.getAttribute("aria-label");
-  if ([...t.attributes].forEach((c) => t.removeAttribute(c.name)), ht.has(e)) {
-    const c = N(o, ["text-align"]);
+  }, y = t.getAttribute("class"), nt = t.getAttribute("aria-label");
+  if ([...t.attributes].forEach((c) => t.removeAttribute(c.name)), pt.has(e)) {
+    const c = R(o, ["text-align"]);
     c && t.setAttribute("style", c);
   }
   if (e === "a") {
-    const c = bt(i);
+    const c = gt(i);
     if (!c) return;
     t.setAttribute("href", c), u === "_blank" && (t.setAttribute("target", "_blank"), t.setAttribute("rel", "noopener noreferrer"));
   }
   if (e === "img") {
-    const c = mt(a);
+    const c = yt(a);
     if (!c) return;
-    t.setAttribute("src", c), d.decorative === "true" ? (t.setAttribute("alt", ""), t.setAttribute("data-decorative", "true")) : t.setAttribute("alt", M(s, 300));
-    for (const [st, R] of [["width", r], ["height", l]])
-      R && /^\d{1,4}(%|px)?$/.test(R) && t.setAttribute(st, R);
-    const x = N(o, ["width"]);
+    t.setAttribute("src", c), d.decorative === "true" ? (t.setAttribute("alt", ""), t.setAttribute("data-decorative", "true")) : t.setAttribute("alt", L(s, 300));
+    for (const [rt, D] of [["width", r], ["height", l]])
+      D && /^\d{1,4}(%|px)?$/.test(D) && t.setAttribute(rt, D);
+    const x = R(o, ["width"]);
     x && t.setAttribute("style", x);
   }
   if (e === "iframe") {
-    const c = gt(a);
+    const c = xt(a);
     if (!c) return;
     t.setAttribute("src", c);
-    const x = M(n, 120);
+    const x = L(n, 120);
     x && t.setAttribute("title", x), t.setAttribute("loading", "lazy"), t.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"), t.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"), t.setAttribute("allowfullscreen", "allowfullscreen");
   }
   if (e === "mark" || e === "span") {
-    const x = N(o, e === "mark" ? ["background-color"] : ["color", "background-color"]);
+    const x = R(o, e === "mark" ? ["background-color"] : ["color", "background-color"]);
     x && t.setAttribute("style", x);
   }
-  if (e === "mark" && ["sand", "moss", "blush", "sky", "apricot"].includes(d.color) && t.setAttribute("data-color", d.color), e === "span" && y === "folio-mention" && d.mention && /^[\w-]{1,64}$/.test(d.mention) && (t.setAttribute("class", "folio-mention"), t.setAttribute("data-mention", d.mention), t.setAttribute("contenteditable", "false")), e === "ul" && d.type === "taskList" && t.setAttribute("data-type", "taskList"), e === "li" && ((z = t.parentElement) == null ? void 0 : z.dataset.type) === "taskList" && t.setAttribute("data-checked", d.checked === "true" ? "true" : "false"), e === "pre" && (t.setAttribute("class", "folio-code"), d.lang && /^[a-z0-9_+-]{1,20}$/i.test(d.lang) && t.setAttribute("data-lang", d.lang.toLowerCase())), e === "code" && y && /^language-[a-z0-9_+-]{1,20}$/.test(y) && t.setAttribute("class", y), e === "table" && t.setAttribute("class", "folio-table"), e === "div" && (y || "").split(/\s+/).includes("gallery") && (t.setAttribute("class", "gallery"), t.setAttribute("data-layout", d.layout === "slider" ? "slider" : "grid"), d.lightbox === "true" && t.setAttribute("data-lightbox", "true"), [...t.childNodes].forEach((c) => {
+  if (e === "mark" && ["sand", "moss", "blush", "sky", "apricot"].includes(d.color) && t.setAttribute("data-color", d.color), e === "span" && y === "folio-mention" && d.mention && /^[\w-]{1,64}$/.test(d.mention) && (t.setAttribute("class", "folio-mention"), t.setAttribute("data-mention", d.mention), t.setAttribute("contenteditable", "false")), e === "ul" && d.type === "taskList" && t.setAttribute("data-type", "taskList"), e === "li" && ((Q = t.parentElement) == null ? void 0 : Q.dataset.type) === "taskList" && t.setAttribute("data-checked", d.checked === "true" ? "true" : "false"), e === "pre" && (t.setAttribute("class", "folio-code"), d.lang && /^[a-z0-9_+-]{1,20}$/i.test(d.lang) && t.setAttribute("data-lang", d.lang.toLowerCase())), e === "code" && y && /^language-[a-z0-9_+-]{1,20}$/.test(y) && t.setAttribute("class", y), e === "table" && t.setAttribute("class", "folio-table"), e === "div" && (y || "").split(/\s+/).includes("gallery") && (t.setAttribute("class", "gallery"), t.setAttribute("data-layout", d.layout === "slider" ? "slider" : "grid"), d.lightbox === "true" && t.setAttribute("data-lightbox", "true"), [...t.childNodes].forEach((c) => {
     c.nodeType === Node.ELEMENT_NODE && c.tagName === "FIGURE" && c.querySelector("img") || c.remove();
   })), e === "figure" && y === "folio-figure" && (t.setAttribute("class", "folio-figure"), ["left", "center", "right"].includes(d.align) && t.setAttribute("data-align", d.align)), e === "figure" && y === "folio-embed" && (t.setAttribute("class", "folio-embed"), t.setAttribute("contenteditable", "false")), e === "figcaption") {
-    const c = M(d.placeholder, 80);
+    const c = L(d.placeholder, 80);
     c && t.setAttribute("data-placeholder", c);
   }
   if (e === "aside" && (t.setAttribute("class", "folio-callout"), t.setAttribute("data-tone", ["note", "tip", "warning"].includes(d.tone) ? d.tone : "note")), e === "button" && y === "folio-tick") {
     t.setAttribute("type", "button"), t.setAttribute("class", "folio-tick"), t.setAttribute("contenteditable", "false");
-    const c = M(at, 80);
+    const c = L(nt, 80);
     c && t.setAttribute("aria-label", c);
   }
-  (e === "td" || e === "th") && (O && /^[1-9]\d?$/.test(O) && t.setAttribute("colspan", O), _ && /^[1-9]\d?$/.test(_) && t.setAttribute("rowspan", _));
+  (e === "td" || e === "th") && (O && /^[1-9]\d?$/.test(O) && t.setAttribute("colspan", O), N && /^[1-9]\d?$/.test(N) && t.setAttribute("rowspan", N));
 }
-function ft(t, e) {
+function mt(t, e) {
   return e === "a" && !t.hasAttribute("href") || (e === "img" || e === "iframe") && !t.hasAttribute("src") || e === "div" && t.getAttribute("class") === "gallery" && !t.querySelector("img") || e === "button" && t.getAttribute("class") !== "folio-tick";
 }
-function bt(t) {
+function gt(t) {
   const e = (t || "").trim();
   return !e || /[\u0000-\u001f]/.test(e) || /^(javascript|data|vbscript):/i.test(e) ? null : /^(#|\/|\.\.\/|\.\/|\?)/.test(e) || /^https?:\/\//i.test(e) || /^mailto:/i.test(e) ? e : null;
 }
-function mt(t) {
+function yt(t) {
   const e = (t || "").trim();
   return !e || /[\u0000-\u001f]/.test(e) ? null : /^https?:\/\//i.test(e) || e.startsWith("/") ? e : e.length <= 25e5 && /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i.test(e) ? e.replace(/\s+/g, "") : null;
 }
-function gt(t) {
+function xt(t) {
   try {
     const e = new URL(t);
     if (e.protocol !== "https:") return null;
@@ -466,7 +466,7 @@ function gt(t) {
     return null;
   }
 }
-function yt(t) {
+function kt(t) {
   try {
     const e = new URL((t || "").trim()), o = e.hostname.replace(/^www\./, "");
     if (o === "youtu.be") {
@@ -486,51 +486,55 @@ function yt(t) {
   }
   return null;
 }
-function N(t, e) {
+function R(t, e) {
   if (!t) return null;
   const o = [];
   for (const i of t.split(";")) {
     const a = i.indexOf(":");
     if (a === -1) continue;
     const s = i.slice(0, a).trim().toLowerCase(), n = i.slice(a + 1).trim();
-    e.includes(s) && (/url\s*\(|expression|javascript|@import/i.test(n) || (s === "color" || s === "background-color") && !K(n) || s === "text-align" && !["left", "center", "right", "justify", "start", "end"].includes(n.toLowerCase()) || s === "width" && !/^\d{1,4}(\.\d+)?(px|%|rem|em)$/.test(n) || o.push(`${s}: ${n}`));
+    e.includes(s) && (/url\s*\(|expression|javascript|@import/i.test(n) || (s === "color" || s === "background-color") && !X(n) || s === "text-align" && !["left", "center", "right", "justify", "start", "end"].includes(n.toLowerCase()) || s === "width" && !/^\d{1,4}(\.\d+)?(px|%|rem|em)$/.test(n) || o.push(`${s}: ${n}`));
   }
   return o.length ? o.join("; ") : null;
 }
-function K(t) {
+function X(t) {
   const e = (t || "").trim().toLowerCase();
   return /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(e) || /^rgba?\(\s*(?:\d{1,3}\s*,\s*){2}\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/.test(e) ? !0 : ["black", "white", "inherit", "currentcolor", "transparent"].includes(e);
 }
-function M(t, e) {
-  return [...(t || "").replace(/\s+/g, " ").trim()].slice(0, e).join("");
+const vt = "\u2014";
+function w(t) {
+  return String(t || "").replaceAll(vt, "-");
 }
-function D(t, e) {
+function L(t, e) {
+  return [...w(t).replace(/\s+/g, " ").trim()].slice(0, e).join("");
+}
+function I(t, e) {
   const o = t.ownerDocument.createElement(e);
   for ([...t.attributes].forEach((i) => o.setAttribute(i.name, i.value)); t.firstChild; ) o.appendChild(t.firstChild);
   return t.replaceWith(o), o;
 }
-function I(t) {
+function B(t) {
   const e = t.parentNode;
   if (e) {
     for (; t.firstChild; ) e.insertBefore(t.firstChild, t);
     t.remove();
   }
 }
-const xt = /* @__PURE__ */ new Set(["h1", "h2", "h3", "h4", "p"]);
-function G(t) {
+const K = "\u2014", wt = /* @__PURE__ */ new Set(["h1", "h2", "h3", "h4", "p"]);
+function Y(t) {
   try {
     document.execCommand("defaultParagraphSeparator", !1, "p"), document.execCommand("styleWithCSS", !1, !0);
   } catch {
   }
 }
-function T(t) {
+function A(t) {
   t.querySelector("p,h1,h2,h3,h4,ul,ol,blockquote,pre,figure,table,hr,aside") || (t.innerHTML = "<p><br></p>");
 }
-function kt(t) {
+function Ct(t) {
   return t.textContent.replace(/\u00a0/g, "").trim() === "" && !t.querySelector("img,iframe,hr,table,pre");
 }
 function k(t, e, o) {
-  switch (G(), e) {
+  switch (Y(), e) {
     case "bold":
     case "italic":
     case "underline":
@@ -544,17 +548,17 @@ function k(t, e, o) {
       document.execCommand("subscript", !1, !1), document.execCommand("superscript");
       break;
     case "code":
-      It();
+      Pt();
       break;
     case "h1":
     case "h2":
     case "h3":
     case "h4":
     case "p":
-      W(Ft(t) === e ? "p" : e);
+      z(jt(t) === e ? "p" : e);
       break;
     case "quote":
-      Rt(t);
+      Bt(t);
       break;
     case "ul":
       document.execCommand("insertUnorderedList");
@@ -563,22 +567,22 @@ function k(t, e, o) {
       document.execCommand("insertOrderedList");
       break;
     case "task":
-      g(t, Wt());
+      g(t, Kt());
       break;
     case "callout":
-      g(t, zt(o || "note"));
+      g(t, Gt(o || "note"));
       break;
     case "codeBlock":
-      Vt(t);
+      Qt(t);
       break;
     case "hr":
       g(t, "<hr>");
       break;
     case "table":
-      g(t, Qt());
+      g(t, Xt());
       break;
     case "align":
-      Bt(t, o);
+      Ft(t, o);
       break;
     case "indent":
       document.execCommand("indent");
@@ -587,46 +591,46 @@ function k(t, e, o) {
       document.execCommand("outdent");
       break;
     case "clear":
-      Nt(t);
+      Vt(t);
       break;
     case "color":
       o && (document.execCommand("styleWithCSS", !1, !0), document.execCommand("foreColor", !1, o));
       break;
     case "highlight":
-      Dt(o);
+      Ut(o);
       break;
     case "tone":
-      Ut(t, o);
+      Wt(t, o);
       break;
     case "lang":
-      Pt(t, o);
+      zt(t, o);
       break;
     case "unlink":
       document.execCommand("unlink");
       break;
   }
-  Y(t);
+  J(t);
 }
-function Y(t) {
+function J(t) {
   t.querySelectorAll(":scope > div").forEach((e) => {
     if (e.classList.contains("gallery")) return;
     const o = document.createElement("p");
     o.innerHTML = e.innerHTML || "<br>", e.replaceWith(o);
   }), t.querySelectorAll("img").forEach((e) => {
     e.draggable = !1;
-  }), T(t);
+  }), A(t);
 }
-function vt(t, e) {
+function Tt(t, e) {
   const o = p();
   if (!o || !t.contains(o)) return !1;
   const i = o.closest("pre");
   if (i && t.contains(i))
-    return e.preventDefault(), X(`
+    return e.preventDefault(), tt(`
 `), !0;
   const a = b(o, "p,h1,h2,h3,h4");
   if (a && a.tagName === "P" && /^```[\w+-]*$/.test(a.textContent.trim())) {
     e.preventDefault();
-    const l = a.textContent.trim().slice(3) || "text", u = F(`<pre class="folio-code" data-lang="${A(l)}"><code><br></code></pre>`);
+    const l = a.textContent.trim().slice(3) || "text", u = W(`<pre class="folio-code" data-lang="${M(l)}"><code><br></code></pre>`);
     return a.replaceWith(u), f(u.querySelector("code")), !0;
   }
   const s = o.closest("li"), n = s == null ? void 0 : s.parentElement;
@@ -635,7 +639,7 @@ function vt(t, e) {
       const u = document.createElement("p");
       return u.innerHTML = "<br>", n.after(u), s.remove(), n.children.length || n.remove(), f(u), !0;
     }
-    const l = F(Z());
+    const l = W(et());
     return s.after(l), f(l.querySelector("p")), !0;
   }
   const r = o.closest("blockquote, aside.folio-callout");
@@ -646,11 +650,23 @@ function vt(t, e) {
   }
   return !1;
 }
-function wt(t, e) {
+function At(t, e) {
   const o = p();
-  return !o || !t.contains(o) ? !1 : o.closest("pre") ? (e.preventDefault(), X("  "), !0) : o.closest("li") ? (e.preventDefault(), document.execCommand(e.shiftKey ? "outdent" : "indent"), !0) : !1;
+  return !o || !t.contains(o) ? !1 : o.closest("pre") ? (e.preventDefault(), tt("  "), !0) : o.closest("li") ? (e.preventDefault(), document.execCommand(e.shiftKey ? "outdent" : "indent"), !0) : !1;
 }
-function Ct(t, e, o = "fr") {
+function Mt(t) {
+  var i;
+  if (!t) return;
+  const e = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+  let o = e.nextNode();
+  for (; o; )
+    o.nodeValue.includes(K) && (o.nodeValue = w(o.nodeValue)), o = e.nextNode();
+  (i = t.querySelectorAll) == null || i.call(t, "[alt]").forEach((a) => {
+    const s = a.getAttribute("alt") || "";
+    s.includes(K) && a.setAttribute("alt", w(s));
+  });
+}
+function Lt(t, e, o = "fr") {
   const i = b(p(), "p");
   if (!i || !t.contains(i) || i.closest("pre")) return !1;
   const a = i.textContent.replace(/\u00a0/g, " "), s = [
@@ -666,20 +682,18 @@ function Ct(t, e, o = "fr") {
   for (const [r, l] of s)
     if (r.test(a))
       return i.innerHTML = "<br>", f(i), k(t, l), !0;
-  if (i.childNodes.length !== 1 || i.firstChild.nodeType !== Node.TEXT_NODE) return !1;
-  const n = (o || "fr") === "fr";
-  return e && / -- $/.test(a) ? (i.textContent = a.replace(/ -- $/, " — "), f(i, !0), !0) : (n || e) && /\.\.\. $/.test(a) ? (i.textContent = a.replace(/\.\.\. $/, "… "), f(i, !0), !0) : !1;
+  return i.childNodes.length !== 1 || i.firstChild.nodeType !== Node.TEXT_NODE ? !1 : ((o || "fr") === "fr" || e) && /\.\.\. $/.test(a) ? (i.textContent = a.replace(/\.\.\. $/, "… "), f(i, !0), !0) : !1;
 }
 function g(t, e) {
   var a, s;
-  const o = F(e), i = L(t);
-  if (i ? i.tagName === "P" && jt(i) ? i.replaceWith(o) : i.after(o) : t.append(o), (a = o.matches) != null && a.call(o, "hr") || (s = o.classList) != null && s.contains("folio-embed")) {
+  const o = W(e), i = S(t);
+  if (i ? i.tagName === "P" && Yt(i) ? i.replaceWith(o) : i.after(o) : t.append(o), (a = o.matches) != null && a.call(o, "hr") || (s = o.classList) != null && s.contains("folio-embed")) {
     const n = document.createElement("p");
     return n.innerHTML = "<br>", o.after(n), f(n), o;
   }
   return f(o.querySelector("p, code, figcaption, td") || o), o;
 }
-function Tt(t, e) {
+function St(t, e) {
   const o = b(p(), "a");
   if (o) {
     o.setAttribute("href", t), e ? (o.target = "_blank", o.rel = "noopener noreferrer") : (o.removeAttribute("target"), o.removeAttribute("rel"));
@@ -690,7 +704,7 @@ function Tt(t, e) {
     document.execCommand(
       "insertHTML",
       !1,
-      `<a href="${A(t)}"${e ? ' target="_blank" rel="noopener noreferrer"' : ""}>${q(t)}</a>`
+      `<a href="${M(t)}"${e ? ' target="_blank" rel="noopener noreferrer"' : ""}>${_(t)}</a>`
     );
     return;
   }
@@ -698,24 +712,24 @@ function Tt(t, e) {
   const a = b(p(), "a");
   a && e && (a.target = "_blank", a.rel = "noopener noreferrer");
 }
-function B({ src: t, alt: e = "", width: o = "", align: i = "center", decorative: a = !1 }) {
+function V({ src: t, alt: e = "", width: o = "", align: i = "center", decorative: a = !1 }) {
   const s = String(o).replace("%", ""), n = /^\d{1,4}$/.test(s) ? ` style="width: ${s}%"` : "", r = ["left", "center", "right"].includes(i) ? i : "center", l = a ? ' data-decorative="true"' : "", u = a ? "" : e;
-  return `<figure class="folio-figure" data-align="${r}"><img src="${A(t)}" alt="${A(u)}"${l}${n}><figcaption data-placeholder="Légende"></figcaption></figure>`;
+  return `<figure class="folio-figure" data-align="${r}"><img src="${M(t)}" alt="${M(u)}"${l}${n}><figcaption data-placeholder="Légende"></figcaption></figure>`;
 }
-function At(t, { layout: e = "grid", lightbox: o = !1 } = {}) {
+function Ht(t, { layout: e = "grid", lightbox: o = !1 } = {}) {
   return `<div class="gallery" data-layout="${e === "slider" ? "slider" : "grid"}"${o ? ' data-lightbox="true"' : ""}>${t}</div>`;
 }
-function Mt(t) {
-  return `<figure class="folio-embed" contenteditable="false"><iframe src="${A(t)}" title="Vidéo" loading="lazy" allowfullscreen></iframe></figure>`;
+function Et(t) {
+  return `<figure class="folio-embed" contenteditable="false"><iframe src="${M(t)}" title="Vidéo" loading="lazy" allowfullscreen></iframe></figure>`;
 }
-function Lt(t) {
+function $t(t) {
   var a;
   const e = t.querySelector("figure.is-selected");
   if (!e) return !1;
   const o = (a = e.parentElement) != null && a.classList.contains("gallery") ? e.parentElement : null, i = document.createElement("p");
   return i.innerHTML = "<br>", o ? (e.remove(), o.querySelector("figure") || (o.replaceWith(i), f(i)), !0) : (e.replaceWith(i), f(i), !0);
 }
-function Ht(t, e) {
+function qt(t, e) {
   const o = b(p(), "td, th"), i = o == null ? void 0 : o.parentElement, a = o == null ? void 0 : o.closest("table");
   if (!(!o || !a || !t.contains(a))) {
     if (e === "rowAfter" || e === "rowBefore") {
@@ -747,10 +761,10 @@ function Ht(t, e) {
         l.innerHTML = r.innerHTML, r.replaceWith(l);
       });
     }
-    T(t);
+    A(t);
   }
 }
-function St(t) {
+function _t(t) {
   const e = window.getSelection();
   if (!(e != null && e.rangeCount) || !e.isCollapsed) return !1;
   const o = e.anchorNode;
@@ -764,7 +778,7 @@ function St(t) {
   const l = document.createTextNode(" "), u = document.createRange();
   return u.setStart(o, n), u.collapse(!0), u.insertNode(r), r.after(l), u.setStartAfter(l), u.collapse(!0), e.removeAllRanges(), e.addRange(u), !0;
 }
-function Et() {
+function Ot() {
   const t = window.getSelection();
   if (!(t != null && t.rangeCount) || !t.isCollapsed) return null;
   const e = t.anchorNode;
@@ -772,7 +786,7 @@ function Et() {
   const o = e.data.slice(0, t.anchorOffset).match(/(^|\s)@([^\s@]*)$/);
   return o ? o[2].toLowerCase() : null;
 }
-function L(t) {
+function S(t) {
   let e = p();
   if (!e || !t.contains(e)) return t.lastElementChild;
   for (; e.parentElement && e.parentElement !== t; ) e = e.parentElement;
@@ -786,13 +800,13 @@ function U() {
   const i = e.startContainer.nodeType === 1 ? e.startContainer : e.startContainer.parentElement;
   return (i == null ? void 0 : i.getBoundingClientRect()) || null;
 }
-function $t(t) {
+function Nt(t) {
   const e = window.getSelection();
   if (!(e != null && e.rangeCount)) return null;
   const o = e.getRangeAt(0);
   return t.contains(o.startContainer) ? o.cloneRange() : null;
 }
-function qt(t) {
+function Dt(t) {
   if (!t) return;
   const e = window.getSelection();
   e.removeAllRanges();
@@ -806,10 +820,10 @@ function f(t, e = !1) {
   const o = window.getSelection(), i = document.createRange();
   i.selectNodeContents(t), i.collapse(!e), o.removeAllRanges(), o.addRange(i);
 }
-function Ot(t) {
+function Rt(t) {
   var l, u;
   const e = p();
-  if (!e || !t.contains(e)) return { inside: !1 };
+  if (!t || !e || !t.contains(e)) return { inside: !1 };
   const o = window.getSelection();
   let i = {};
   try {
@@ -829,7 +843,7 @@ function Ot(t) {
     inside: !0,
     collapsed: o.isCollapsed,
     text: o.toString(),
-    blockType: n ? "task" : xt.has(s) ? s : "p",
+    blockType: n ? "task" : wt.has(s) ? s : "p",
     ...i,
     ul: n ? !1 : !!i.ul,
     task: n,
@@ -845,73 +859,73 @@ function Ot(t) {
     align: (r == null ? void 0 : r.style.textAlign) || "left"
   };
 }
-function _t(t) {
-  return yt(t);
+function It(t) {
+  return kt(t);
 }
-function Rt(t) {
+function Bt(t) {
   const e = b(p(), "blockquote");
   if (e && t.contains(e)) {
-    $(e);
+    q(e);
     return;
   }
-  W("blockquote");
+  z("blockquote");
 }
-function Nt(t) {
+function Vt(t) {
   document.execCommand("removeFormat"), document.execCommand("unlink");
   const e = b(p(), "h1,h2,h3,h4");
-  e && t.contains(e) && W("p");
+  e && t.contains(e) && z("p");
   const o = b(p(), "mark");
-  o && t.contains(o) && $(o);
+  o && t.contains(o) && q(o);
 }
-function Dt(t) {
+function Ut(t) {
   if (!t) return;
   const e = b(p(), "mark");
   if (e && e.dataset.color === t.name) {
-    $(e);
+    q(e);
     return;
   }
   if (e) {
     e.dataset.color = t.name, e.setAttribute("style", `background-color: ${t.color}`);
     return;
   }
-  J("mark", (o) => {
+  Z("mark", (o) => {
     o.dataset.color = t.name, o.setAttribute("style", `background-color: ${t.color}`);
   });
 }
-function It() {
+function Pt() {
   const t = b(p(), "code");
   if (t && !t.closest("pre")) {
-    $(t);
+    q(t);
     return;
   }
-  J("code");
+  Z("code");
 }
-function Bt(t, e) {
+function Ft(t, e) {
   const o = b(p(), "p,h1,h2,h3,h4,li,blockquote,td,th");
   !o || !t.contains(o) || (!e || e === "left" ? o.style.removeProperty("text-align") : o.style.textAlign = e);
 }
-function Ut(t, e) {
+function Wt(t, e) {
   const o = b(p(), "aside.folio-callout");
   o && t.contains(o) && (o.dataset.tone = e);
 }
-function Pt(t, e) {
+function zt(t, e) {
   const o = b(p(), "pre");
   o && t.contains(o) && (o.dataset.lang = e);
 }
-function Vt(t) {
+function Qt(t) {
   var o;
   const e = ((o = window.getSelection()) == null ? void 0 : o.toString()) || "";
-  g(t, `<pre class="folio-code" data-lang="text"><code>${e ? q(e) : "<br>"}</code></pre>`);
+  g(t, `<pre class="folio-code" data-lang="text"><code>${e ? _(e) : "<br>"}</code></pre>`);
 }
-function W(t) {
+function z(t) {
   const e = t.toUpperCase();
   document.execCommand("formatBlock", !1, e) || document.execCommand("formatBlock", !1, `<${t}>`);
 }
-function Ft(t) {
+function jt(t) {
   const e = b(p(), "h1,h2,h3,h4,p");
   return !e || !t.contains(e) ? "p" : e.tagName.toLowerCase();
 }
-function J(t, e) {
+function Z(t, e) {
   const o = window.getSelection();
   if (!(o != null && o.rangeCount) || o.isCollapsed) return;
   const i = o.getRangeAt(0), a = document.createElement(t);
@@ -925,14 +939,14 @@ function J(t, e) {
   const s = document.createRange();
   s.selectNodeContents(a), o.addRange(s);
 }
-function $(t) {
+function q(t) {
   const e = t.parentNode;
   if (e) {
     for (; t.firstChild; ) e.insertBefore(t.firstChild, t);
     t.remove();
   }
 }
-function X(t) {
+function tt(t) {
   const e = window.getSelection();
   if (!(e != null && e.rangeCount)) return;
   const o = e.getRangeAt(0);
@@ -940,19 +954,19 @@ function X(t) {
   const i = document.createTextNode(t);
   o.insertNode(i), o.setStartAfter(i), o.collapse(!0), e.removeAllRanges(), e.addRange(o);
 }
-function Wt() {
-  return `<ul data-type="taskList">${Z()}</ul>`;
+function Kt() {
+  return `<ul data-type="taskList">${et()}</ul>`;
 }
-function Z() {
+function et() {
   return '<li data-checked="false"><button type="button" class="folio-tick" contenteditable="false" aria-label="Cocher"></button><div><p><br></p></div></li>';
 }
-function zt(t) {
+function Gt(t) {
   return `<aside class="folio-callout" data-tone="${["note", "tip", "warning"].includes(t) ? t : "note"}"><p><br></p></aside>`;
 }
-function Qt() {
+function Xt() {
   return `<table class="folio-table"><tbody>${`<tr>${"<td><p><br></p></td>".repeat(3)}</tr>`.repeat(3)}</tbody></table>`;
 }
-function F(t) {
+function W(t) {
   const e = document.createElement("template");
   return e.innerHTML = t.trim(), e.content.firstElementChild;
 }
@@ -961,32 +975,33 @@ function b(t, e) {
   return (o == null ? void 0 : o.closest(e)) || null;
 }
 function p() {
-  var t;
-  return ((t = window.getSelection()) == null ? void 0 : t.anchorNode) || null;
+  var e;
+  const t = ((e = window.getSelection()) == null ? void 0 : e.anchorNode) || null;
+  return t ? t.nodeType === Node.ELEMENT_NODE ? t : t.parentElement : null;
 }
-function jt(t) {
+function Yt(t) {
   return t.textContent.replace(/\u00a0/g, "").trim() === "" && !t.querySelector("img,iframe,table,hr");
 }
-function q(t) {
+function _(t) {
   return String(t).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
-function A(t) {
-  return q(t).replaceAll('"', "&quot;");
+function M(t) {
+  return _(t).replaceAll('"', "&quot;");
 }
-const P = /* @__PURE__ */ new WeakMap(), Kt = [
+const P = /* @__PURE__ */ new WeakMap(), Jt = [
   { name: "Encre", color: "#1f1a17" },
   { name: "Pierre", color: "#6b625b" },
   { name: "Cuivre", color: "#b85c38" },
   { name: "Lie-de-vin", color: "#8d3d55" },
   { name: "Forêt", color: "#2f6b4f" },
   { name: "Mer", color: "#2a5f78" }
-], Gt = [
+], Zt = [
   { name: "sand", color: "#f3e2b8" },
   { name: "moss", color: "#d7ead8" },
   { name: "blush", color: "#f4d4d8" },
   { name: "sky", color: "#d5e4f5" },
   { name: "apricot", color: "#f8d7bf" }
-], Yt = ["text", "html", "css", "javascript", "php", "twig", "json", "sql", "bash", "markdown"], Jt = [
+], te = ["text", "html", "css", "javascript", "php", "twig", "json", "sql", "bash", "markdown"], ee = [
   { id: "p", feature: "slash", icon: "type", title: "slashText", hint: "slashTextHint", keys: "texte paragraph p" },
   { id: "h1", feature: "headings", icon: "type", title: "slashH1", hint: "slashH1Hint", keys: "titre h1 heading title" },
   { id: "h2", feature: "headings", icon: "type", title: "slashH2", hint: "slashH2Hint", keys: "sous-titre h2" },
@@ -1001,20 +1016,20 @@ const P = /* @__PURE__ */ new WeakMap(), Kt = [
   { id: "table", feature: "table", icon: "table", title: "slashTable", hint: "slashTableHint", keys: "tableau table" },
   { id: "image", feature: "image", icon: "image", title: "slashImage", hint: "slashImageHint", keys: "image photo" },
   { id: "video", feature: "video", icon: "video", title: "slashVideo", hint: "slashVideoHint", keys: "video youtube vimeo" }
-], Xt = ["bold", "italic", "underline", "link", "ul", "ol", "undo", "clear"], Zt = ["bold", "italic", "underline", "strike", "code", "clear", "link", "headings", "ul", "ol", "task", "quote", "align", "image", "hr", "undo", "source", "fullscreen", "shortcuts", "slash"];
+], oe = ["bold", "italic", "underline", "link", "ul", "ol", "undo", "clear"], ie = ["bold", "italic", "underline", "strike", "code", "clear", "link", "headings", "ul", "ol", "task", "quote", "align", "image", "hr", "undo", "source", "fullscreen", "shortcuts", "slash"];
 function h(t) {
   const e = t.$root || t;
   return P.has(e) || P.set(e, {}), P.get(e);
 }
-function V(t, e, o, i) {
+function F(t, e, o, i) {
   return {
     x: Math.min(Math.max(8, t), window.innerWidth - o - 8),
     y: Math.min(Math.max(8, e), window.innerHeight - i - 8)
   };
 }
-function te() {
+function ae() {
   return {
-    icon: rt,
+    icon: ct,
     config: {},
     features: ["*"],
     active: {},
@@ -1044,14 +1059,28 @@ function te() {
     image: { src: "", alt: "", width: "100", align: "center", name: "", existing: !1, decorative: !1, gallery: !1, layout: "grid", lightbox: !1, batchIndex: 0, batchTotal: 0 },
     video: { url: "" },
     handle: { show: !1, y: 0 },
-    textColors: Kt,
-    highlights: Gt,
-    langs: Yt,
+    textColors: Jt,
+    highlights: Zt,
+    langs: te,
+    // Déclarées ici : dans un x-data parent, Alpine range une propriété nouvelle sur la portée externe.
+    canvas: null,
+    input: null,
+    _booted: !1,
+    _applying: !1,
+    _docClick: null,
+    _errorTimer: null,
+    _ignoreOutside: !1,
+    _mq: null,
+    _onScheme: null,
+    _range: null,
+    _raf: 0,
+    _themeLock: !1,
+    _timer: null,
     init() {
       var e;
-      this.config = JSON.parse(this.$root.dataset.config || "{}"), this.features = ee(this.config), this.dark = this.config.theme === "dark" || this.config.theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches, this.canvas = this.$refs.canvas, this.input = this.$root.querySelector("textarea.folio-sync");
+      this.config = JSON.parse(this.$root.dataset.config || "{}"), this.features = se(this.config), this.dark = this.config.theme === "dark" || this.config.theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches, this.canvas = this.$refs.canvas, this.input = this.$root.querySelector("textarea.folio-sync");
       const t = ((e = this.input) == null ? void 0 : e.value) || "";
-      t.trim() && (this.canvas.innerHTML = w(t)), this.config.readonly && this.canvas.setAttribute("contenteditable", "false"), T(this.canvas), this.history = [this.canvas.innerHTML], this._booted = !0, this.sync(), this.$root.folio = {
+      t.trim() && (this.canvas.innerHTML = C(t)), this.config.readonly && this.canvas.setAttribute("contenteditable", "false"), A(this.canvas), this.history = [this.canvas.innerHTML], this._booted = !0, this.sync(), this.$root.folio = {
         getHTML: () => this.input.value,
         setHTML: (o) => this.setHTML(o),
         focus: () => this.canvas.focus()
@@ -1066,7 +1095,7 @@ function te() {
       document.removeEventListener("click", this._docClick), (t = this._mq) == null || t.removeEventListener("change", this._onScheme), document.documentElement.classList.remove("folio-lock"), clearTimeout(this._timer), clearTimeout(this._errorTimer);
     },
     t(t) {
-      return lt(this.config.locale || "fr", t);
+      return ut(this.config.locale || "fr", t);
     },
     featureOn(t) {
       return this.features.includes("*") || this.features.includes(t);
@@ -1085,7 +1114,7 @@ function te() {
     },
     get slashItems() {
       const t = this.slash.query;
-      return Jt.filter((e) => this.featureOn(e.feature) ? t ? `${this.t(e.title)} ${this.t(e.hint)} ${e.keys}`.toLowerCase().includes(t) : !0 : !1);
+      return ee.filter((e) => this.featureOn(e.feature) ? t ? `${this.t(e.title)} ${this.t(e.hint)} ${e.keys}`.toLowerCase().includes(t) : !0 : !1);
     },
     get mentionItems() {
       const t = this.mention.query;
@@ -1123,7 +1152,7 @@ function te() {
       }));
     },
     prepareCanvas() {
-      G(this.canvas);
+      Y(this.canvas);
     },
     keepSelection(t) {
       t.target.closest("input, textarea, select, option, label") || t.preventDefault();
@@ -1170,11 +1199,11 @@ function te() {
         t.preventDefault(), this.deleteFigure();
         return;
       }
-      if (t.key === "Enter" && !t.shiftKey && vt(this.canvas, t)) {
+      if (t.key === "Enter" && !t.shiftKey && Tt(this.canvas, t)) {
         this.afterCommand();
         return;
       }
-      if (t.key === "Tab" && wt(this.canvas, t)) {
+      if (t.key === "Tab" && At(this.canvas, t)) {
         this.afterCommand();
         return;
       }
@@ -1206,10 +1235,10 @@ function te() {
       t.preventDefault(), this.run(e);
     },
     onKeyup(t) {
-      t.key !== " " || this.config.readonly || this.source || Ct(this.canvas, this.config.typography !== !1, this.config.locale || "fr") && this.afterCommand();
+      t.key !== " " || this.config.readonly || this.source || Lt(this.canvas, this.config.typography !== !1, this.config.locale || "fr") && this.afterCommand();
     },
     onInput() {
-      this._applying || this.composing || this.config.readonly || (this.touchSlash(), this.touchMention(), clearTimeout(this._timer), this._timer = setTimeout(() => this.commitHistory(), 350), this.sync());
+      this._applying || this.composing || this.config.readonly || (Mt(this.canvas), this.touchSlash(), this.touchMention(), clearTimeout(this._timer), this._timer = setTimeout(() => this.commitHistory(), 350), this.sync());
     },
     onPaste(t) {
       if (this.config.readonly) return;
@@ -1222,9 +1251,9 @@ function te() {
       }
       t.preventDefault();
       const i = e.getData("text/html"), a = e.getData("text/plain");
-      if (this.commitHistory(), i) document.execCommand("insertHTML", !1, w(i));
+      if (this.commitHistory(), i) document.execCommand("insertHTML", !1, C(i));
       else {
-        const s = a.split(/\n{2,}/).map((n) => `<p>${q(n).replaceAll(`
+        const s = w(a).split(/\n{2,}/).map((n) => `<p>${_(n).replaceAll(`
 `, "<br>")}</p>`).join("");
         document.execCommand("insertHTML", !1, s || "<p><br></p>");
       }
@@ -1340,7 +1369,7 @@ function te() {
       const t = h(this), e = t.accepted || [], o = t.layout === "slider" ? "slider" : "grid", i = !!t.lightbox;
       if (t.queue = [], t.accepted = [], this.pop.name = null, !!e.length) {
         if (this.restoreSelection(), this.commitHistory(), e.length === 1) {
-          const a = e[0], s = g(this.canvas, B({
+          const a = e[0], s = g(this.canvas, V({
             src: a.src,
             alt: a.alt,
             decorative: a.decorative,
@@ -1349,12 +1378,12 @@ function te() {
           }));
           s && (s.dataset.align = this.image.align || "center");
         } else {
-          const a = e.map((s) => B({
+          const a = e.map((s) => V({
             src: s.src,
             alt: s.alt,
             decorative: s.decorative
           })).join("");
-          g(this.canvas, At(a, { layout: o, lightbox: i }));
+          g(this.canvas, Ht(a, { layout: o, lightbox: i }));
         }
         this.afterCommand();
       }
@@ -1363,7 +1392,7 @@ function te() {
       if (!t.type.startsWith("image/"))
         return this.fail(this.t("notImage")), null;
       if (!this.config.uploadUrl)
-        return t.size > 15e5 ? (this.fail(this.t("tooHeavy")), null) : ie(t);
+        return t.size > 15e5 ? (this.fail(this.t("tooHeavy")), null) : re(t);
       const e = new FormData();
       e.append(this.config.uploadField || "file", t);
       const o = { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" };
@@ -1382,7 +1411,7 @@ function te() {
     },
     openPop(t) {
       this.saveSelection();
-      const e = (this.$refs.toolbar || this.$refs.shell).getBoundingClientRect(), o = V(e.left + 12, e.bottom + 8, 360, 280);
+      const e = (this.$refs.toolbar || this.$refs.shell).getBoundingClientRect(), o = F(e.left + 12, e.bottom + 8, 360, 280);
       this.pop = { name: t, x: o.x, y: o.y }, this._ignoreOutside = !0, setTimeout(() => {
         this._ignoreOutside = !1;
       }, 0);
@@ -1397,12 +1426,12 @@ function te() {
       }, this.openPop("link");
     },
     confirmLink() {
-      const t = oe(this.link.href);
+      const t = ne(this.link.href);
       if (!t) {
         this.fail(this.t("badUrl"));
         return;
       }
-      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), Tt(t, this.link.blank), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), St(t, this.link.blank), this.pop.name = null, this.afterCommand();
     },
     removeLink() {
       this.restoreSelection(), this.commitHistory(), this.canvas.focus(), k(this.canvas, "unlink"), this.pop.name = null, this.afterCommand();
@@ -1427,7 +1456,7 @@ function te() {
       }, h(this).file = null, this.openPop("image");
     },
     describedImage() {
-      const t = !!this.image.decorative, e = t ? "" : this.image.alt.trim();
+      const t = !!this.image.decorative, e = t ? "" : w(this.image.alt.trim());
       return !t && e === "" ? (this.fail(this.t("altRequired")), null) : (this.error = "", { decorative: t, alt: e });
     },
     async confirmImage() {
@@ -1459,7 +1488,7 @@ function te() {
         const r = a.closest(".gallery");
         r && (r.dataset.layout = this.image.layout === "slider" ? "slider" : "grid", this.image.lightbox ? r.setAttribute("data-lightbox", "true") : r.removeAttribute("data-lightbox"));
       } else {
-        const n = g(this.canvas, B({
+        const n = g(this.canvas, V({
           src: i,
           alt: e.alt,
           decorative: e.decorative,
@@ -1471,18 +1500,18 @@ function te() {
       t.file = null, this.pop.name = null, this.afterCommand();
     },
     deleteFigure() {
-      this.commitHistory(), Lt(this.canvas), this.pop.name = null, this.afterCommand();
+      this.commitHistory(), $t(this.canvas), this.pop.name = null, this.afterCommand();
     },
     openVideo() {
       this.video = { url: "" }, this.openPop("video");
     },
     confirmVideo() {
-      const t = _t(this.video.url);
+      const t = It(this.video.url);
       if (!t) {
         this.fail(this.t("badVideo"));
         return;
       }
-      this.restoreSelection(), this.commitHistory(), g(this.canvas, Mt(t)), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), g(this.canvas, Et(t)), this.pop.name = null, this.afterCommand();
     },
     applyColor(t) {
       this.restoreSelection(), this.commitHistory(), this.canvas.focus(), k(this.canvas, "color", t), this.pop.name = null, this.afterCommand();
@@ -1497,24 +1526,24 @@ function te() {
       this.commitHistory(), k(this.canvas, "lang", t.target.value), this.afterCommand();
     },
     table(t) {
-      this.commitHistory(), Ht(this.canvas, t), this.afterCommand();
+      this.commitHistory(), qt(this.canvas, t), this.afterCommand();
     },
     toggleSource() {
       if (!this.source) {
-        this.sourceText = dt(this.canvas.innerHTML), this.source = !0, this.bubble.show = !1, this.$nextTick(() => {
+        this.sourceText = ft(this.canvas.innerHTML), this.source = !0, this.bubble.show = !1, this.$nextTick(() => {
           var t;
           return (t = this.$refs.source) == null ? void 0 : t.focus();
         });
         return;
       }
-      this.commitHistory(), this.canvas.innerHTML = w(this.sourceText) || "", T(this.canvas), this.source = !1, this.afterCommand();
+      this.commitHistory(), this.canvas.innerHTML = C(this.sourceText) || "", A(this.canvas), this.source = !1, this.afterCommand();
     },
     toggleTheme() {
       this._themeLock = !0, this.dark = !this.dark;
     },
     applySlash(t) {
       if (!t) return;
-      const e = h(this).slashBlock || L(this.canvas);
+      const e = h(this).slashBlock || S(this.canvas);
       if (this.slash.open = !1, this._ignoreOutside = !0, this._applying = !0, setTimeout(() => {
         this._ignoreOutside = !1;
       }, 0), e && /^\/[^\n]*$/.test(e.textContent.replace(/\u00a0/g, " ")) && (e.innerHTML = "<br>", f(e)), t.id === "image" || t.id === "video") {
@@ -1524,7 +1553,7 @@ function te() {
       this.commitHistory(), k(this.canvas, t.id), this._applying = !1, this.slash.open = !1, this.afterCommand();
     },
     applyMention(t) {
-      t && (this.mention.open = !1, this.commitHistory(), St(t), this.afterCommand());
+      t && (this.mention.open = !1, this.commitHistory(), _t(t), this.afterCommand());
     },
     moveMenu(t, e) {
       const i = (t === "slash" ? this.slashItems : this.mentionItems).length - 1;
@@ -1535,7 +1564,7 @@ function te() {
         this.slash.open = !1;
         return;
       }
-      const t = L(this.canvas);
+      const t = S(this.canvas);
       if (!t || t.tagName !== "P" || t.closest("pre, table")) {
         this.slash.open = !1;
         return;
@@ -1546,23 +1575,24 @@ function te() {
         return;
       }
       h(this).slashBlock = t;
-      const o = U() || t.getBoundingClientRect(), i = V(o.left, o.bottom + 6, 292, 320);
+      const o = U() || t.getBoundingClientRect(), i = F(o.left, o.bottom + 6, 292, 320);
       this.slash.query = e[1].trim().toLowerCase(), this.slash.index = 0, this.slash.x = i.x, this.slash.y = i.y, this.slash.open = !0;
     },
     touchMention() {
       var a;
-      const t = this.config.mentions || [], e = Et();
-      if (!t.length || e === null || (a = L(this.canvas)) != null && a.closest("pre")) {
+      const t = this.config.mentions || [], e = Ot();
+      if (!t.length || e === null || (a = S(this.canvas)) != null && a.closest("pre")) {
         this.mention.open = !1;
         return;
       }
       const o = U();
       if (!o) return;
-      const i = V(o.left, o.bottom + 6, 292, 240);
+      const i = F(o.left, o.bottom + 6, 292, 240);
       this.mention.query = e, this.mention.index = 0, this.mention.x = i.x, this.mention.y = i.y, this.mention.open = this.mentionItems.length > 0;
     },
     refreshState() {
-      const t = Ot(this.canvas);
+      if (!this.canvas) return;
+      const t = Rt(this.canvas);
       if (!t.inside) {
         this.bubble.show = !1;
         return;
@@ -1601,7 +1631,7 @@ function te() {
       };
     },
     setHTML(t) {
-      this.commitHistory(), this.canvas.innerHTML = w(t) || "", T(this.canvas), this.afterCommand();
+      this.commitHistory(), this.canvas.innerHTML = C(t) || "", A(this.canvas), this.afterCommand();
     },
     commitHistory() {
       clearTimeout(this._timer);
@@ -1617,25 +1647,25 @@ function te() {
       this.history.push(t), this.canvas.innerHTML = t, f(this.canvas, !0), this.sync(), this.refreshState();
     },
     afterCommand() {
-      Y(this.canvas), this.commitHistory(), this.sync(), this.refreshState();
+      J(this.canvas), this.commitHistory(), this.sync(), this.refreshState();
     },
     sync() {
       var i;
-      const t = w(this.canvas.innerHTML);
+      const t = C(this.canvas.innerHTML);
       this.input && (this.input.value = t);
       const e = this.canvas.innerText.replace(/\u00a0/g, " ").trim();
       this.words = e ? e.split(/\s+/).length : 0, this.chars = [...e].length, this.minutes = this.words ? Math.max(1, Math.round(this.words / 220)) : 0;
       const o = Number(this.config.maxLength || 0);
-      this.over = o > 0 && this.chars > o, (i = this.input) == null || i.setCustomValidity(this.over ? this.t("tooLong") : ""), this.canvas.classList.toggle("is-empty", kt(this.canvas)), this._booted && this.$root.dispatchEvent(new CustomEvent("folio:change", {
+      this.over = o > 0 && this.chars > o, (i = this.input) == null || i.setCustomValidity(this.over ? this.t("tooLong") : ""), this.canvas.classList.toggle("is-empty", Ct(this.canvas)), this._booted && this.$root.dispatchEvent(new CustomEvent("folio:change", {
         bubbles: !0,
         detail: { html: t, text: e, words: this.words, characters: this.chars }
       }));
     },
     saveSelection() {
-      this._range = $t(this.canvas);
+      this._range = Nt(this.canvas);
     },
     restoreSelection() {
-      qt(this._range);
+      Dt(this._range);
     },
     closeTransient() {
       var e;
@@ -1649,24 +1679,24 @@ function te() {
     }
   };
 }
-function ee(t) {
-  return Array.isArray(t.features) && t.features.length ? t.features : t.toolbar === "minimal" ? Xt : t.toolbar === "standard" ? Zt : ["*"];
+function se(t) {
+  return Array.isArray(t.features) && t.features.length ? t.features : t.toolbar === "minimal" ? oe : t.toolbar === "standard" ? ie : ["*"];
 }
-function oe(t) {
+function ne(t) {
   const e = (t || "").trim();
   return !e || /^(javascript|data|vbscript):/i.test(e) ? null : /^(https?:|mailto:|#|\/|\.\.\/|\.\/|\?)/i.test(e) ? e : /^[\w.-]+\.[a-z]{2,}(?:[/:?#].*)?$/i.test(e) ? `https://${e}` : null;
 }
-function ie(t) {
+function re(t) {
   return new Promise((e, o) => {
     const i = new FileReader();
     i.onload = () => e(String(i.result || "")), i.onerror = () => o(i.error), i.readAsDataURL(t);
   });
 }
-const tt = () => (document.documentElement.lang || "").toLowerCase().startsWith("en") ? { close: "Close", prev: "Previous photo", next: "Next photo" } : { close: "Fermer", prev: "Photo précédente", next: "Photo suivante" };
-let m, v = [], C = 0;
-function ae() {
+const ot = () => (document.documentElement.lang || "").toLowerCase().startsWith("en") ? { close: "Close", prev: "Previous photo", next: "Next photo" } : { close: "Fermer", prev: "Photo précédente", next: "Photo suivante" };
+let m, v = [], T = 0;
+function le() {
   if (m) return m;
-  const t = tt();
+  const t = ot();
   return m = document.createElement("dialog"), m.className = "folio-lightbox", m.innerHTML = `<button type="button" class="folio-lightbox-nav is-prev" data-dir="-1" aria-label="${t.prev}"></button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="folio-lightbox-nav is-next" data-dir="1" aria-label="${t.next}"></button><button type="button" class="folio-lightbox-close" data-close aria-label="${t.close}"></button>`, m.addEventListener("click", (e) => {
     var i;
     if (e.target === m || e.target.closest("[data-close]")) {
@@ -1674,32 +1704,32 @@ function ae() {
       return;
     }
     const o = (i = e.target.closest("[data-dir]")) == null ? void 0 : i.dataset.dir;
-    o && H(C + Number(o));
+    o && H(T + Number(o));
   }), m.addEventListener("keydown", (e) => {
-    e.key === "ArrowRight" && H(C + 1), e.key === "ArrowLeft" && H(C - 1);
+    e.key === "ArrowRight" && H(T + 1), e.key === "ArrowLeft" && H(T - 1);
   }), document.body.append(m), m;
 }
 function H(t) {
   if (!v.length) return;
-  C = (t + v.length) % v.length;
-  const e = v[C].querySelector("img"), o = v[C].querySelector("figcaption"), i = m.querySelector("img"), a = m.querySelector("figcaption");
+  T = (t + v.length) % v.length;
+  const e = v[T].querySelector("img"), o = v[T].querySelector("figcaption"), i = m.querySelector("img"), a = m.querySelector("figcaption");
   i.src = (e == null ? void 0 : e.getAttribute("src")) || "", i.alt = (e == null ? void 0 : e.getAttribute("alt")) || "";
   const s = (o == null ? void 0 : o.textContent.trim()) || "";
   a.textContent = s, a.hidden = s === "", m.querySelectorAll("[data-dir]").forEach((n) => {
     n.hidden = v.length < 2;
   });
 }
-function se(t, e) {
+function ce(t, e) {
   v = [...t.querySelectorAll(":scope > figure")];
-  const o = v.findIndex((a) => a.contains(e)), i = ae();
+  const o = v.findIndex((a) => a.contains(e)), i = le();
   H(o < 0 ? 0 : o), i.open || i.showModal();
 }
-function ne(t) {
+function ue(t) {
   var i;
   if ((i = t.parentElement) != null && i.classList.contains("folio-gallery-frame")) return;
   const e = document.createElement("div");
   e.className = "folio-gallery-frame";
-  const o = tt();
+  const o = ot();
   t.before(e), e.append(t);
   for (const [a, s, n] of [[-1, "is-prev", o.prev], [1, "is-next", o.next]]) {
     const r = document.createElement("button");
@@ -1708,15 +1738,15 @@ function ne(t) {
     }), e.append(r);
   }
 }
-function re(t = document) {
+function he(t = document) {
   t.querySelectorAll(".gallery").forEach((e) => {
-    e.closest(".folio-canvas") || e.dataset.folioGallery !== "1" && (e.dataset.folioGallery = "1", e.dataset.layout === "slider" && ne(e), e.dataset.lightbox === "true" && e.addEventListener("click", (o) => {
+    e.closest(".folio-canvas") || e.dataset.folioGallery !== "1" && (e.dataset.folioGallery = "1", e.dataset.layout === "slider" && ue(e), e.dataset.lightbox === "true" && e.addEventListener("click", (o) => {
       const i = o.target.closest("img");
-      !i || !e.contains(i) || (o.preventDefault(), se(e, i));
+      !i || !e.contains(i) || (o.preventDefault(), ce(e, i));
     }));
   });
 }
-function le() {
+function de() {
   return `
 <div class="folio-shell" x-ref="shell" :class="{ dark: dark, 'is-fullscreen': fullscreen, 'is-over': over, 'is-dragover': dragover }" @dragover.prevent="dragover = true" @dragleave.prevent="dragover = false" @drop.prevent="onDrop($event)">
   <div class="folio-toolbar" x-ref="toolbar" role="toolbar" :aria-label="t('toolbar')" x-show="!config.readonly" @mousedown="keepSelection($event)">
@@ -1801,11 +1831,11 @@ function le() {
     </div>
   </div>
   <div class="folio-stage" x-ref="stage" @mousemove="onStageMove($event)" @mouseleave="handle.show = false">
-    <div class="folio-affordance" x-show="handle.show && !source && !config.readonly && featureOn('slash')" x-cloak :style="'top:' + handle.y + 'px'">
+    <div class="folio-affordance" x-show="handle.show && !source && !config.readonly && featureOn('slash')" x-cloak :style="{ top: handle.y + 'px' }">
       <button type="button" class="folio-mini" @mousedown.prevent @click="insertBelow()" :aria-label="t('insert')"><span x-html="icon('plus')"></span></button>
       <button type="button" class="folio-mini" @pointerdown.prevent="startDrag($event)" :aria-label="t('drag')"><span x-html="icon('grip')"></span></button>
     </div>
-    <div class="folio-drop-line" x-show="dragging" x-cloak :style="'top:' + dropLine + 'px'"></div>
+    <div class="folio-drop-line" x-show="dragging" x-cloak :style="{ top: dropLine + 'px' }"></div>
     <div class="folio-canvas" x-ref="canvas" x-show="!source" contenteditable="true" role="textbox" aria-multiline="true" :aria-label="t('canvas')" :data-placeholder="config.placeholder || t('placeholder')" spellcheck="true" @input="onInput()" @keydown="onKeydown($event)" @keyup="onKeyup($event)" @paste="onPaste($event)" @click="onCanvasClick($event)" @focus="prepareCanvas()" @compositionstart="composing = true" @compositionend="composing = false; onInput()"></div>
     <textarea class="folio-source" x-ref="source" x-show="source" x-cloak x-model="sourceText" spellcheck="false" :aria-label="t('sourceLabel')"></textarea>
   </div>
@@ -1826,7 +1856,7 @@ function le() {
 </div>
 <template x-teleport="body">
   <div x-show="bubble.show" x-cloak>
-  <div class="folio-bubble" :class="{ flip: bubble.flip }" :style="'left:' + bubble.x + 'px;top:' + bubble.y + 'px'" @mousedown.prevent>
+  <div class="folio-bubble" :class="{ flip: bubble.flip }" :style="{ left: bubble.x + 'px', top: bubble.y + 'px' }" @mousedown.prevent>
     <button type="button" class="folio-btn" @click="run('bold')" :aria-pressed="!!active.bold" :aria-label="t('bold')"><span x-html="icon('bold')"></span></button>
     <button type="button" class="folio-btn" @click="run('italic')" :aria-pressed="!!active.italic" :aria-label="t('italic')"><span x-html="icon('italic')"></span></button>
     <button type="button" class="folio-btn" @click="run('underline')" :aria-pressed="!!active.underline" :aria-label="t('underline')"><span x-html="icon('underline')"></span></button>
@@ -1837,7 +1867,7 @@ function le() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-menu" x-show="slash.open" x-cloak :class="{ dark: dark }" :style="'left:' + slash.x + 'px;top:' + slash.y + 'px'" @mousedown.prevent>
+  <div class="folio-menu" x-show="slash.open" x-cloak :class="{ dark: dark }" :style="{ left: slash.x + 'px', top: slash.y + 'px' }" @mousedown.prevent>
     <template x-for="(item, index) in slashItems" :key="item.id">
       <button type="button" :class="{ 'is-on': index === slash.index }" @click="applySlash(item)">
         <span class="folio-slash-icon" x-html="icon(item.icon)"></span>
@@ -1848,7 +1878,7 @@ function le() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-menu" x-show="mention.open" x-cloak :class="{ dark: dark }" :style="'left:' + mention.x + 'px;top:' + mention.y + 'px'" @mousedown.prevent>
+  <div class="folio-menu" x-show="mention.open" x-cloak :class="{ dark: dark }" :style="{ left: mention.x + 'px', top: mention.y + 'px' }" @mousedown.prevent>
     <template x-for="(item, index) in mentionItems" :key="item.id">
       <button type="button" :class="{ 'is-on': index === mention.index }" @click="applyMention(item)">
         <span class="folio-slash-icon" x-html="icon('type')"></span>
@@ -1858,7 +1888,7 @@ function le() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'link'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'link'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <label class="folio-field"><span x-text="t('linkUrl')"></span><input type="url" x-model="link.href" @keydown.enter.prevent="confirmLink()"></label>
     <label class="folio-check"><input type="checkbox" x-model="link.blank"><span x-text="t('linkBlank')"></span></label>
     <div class="folio-actions">
@@ -1868,7 +1898,7 @@ function le() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'image'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'image'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <p class="folio-progress" x-show="image.batchTotal > 1" x-text="t('galleryProgress').replace('{n}', image.batchIndex).replace('{total}', image.batchTotal)"></p>
     <label class="folio-field" x-show="!image.batchTotal"><span x-text="t('imageUrl')"></span><input type="url" x-model="image.src"></label>
     <div class="folio-inline-actions" x-show="!image.batchTotal">
@@ -1903,21 +1933,21 @@ function le() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'video'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'video'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <label class="folio-field"><span x-text="t('videoUrl')"></span><input type="url" x-model="video.url" @keydown.enter.prevent="confirmVideo()"></label>
     <button type="button" class="folio-primary" @click="confirmVideo()" x-text="t('apply')"></button>
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'color' || pop.name === 'highlight'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'color' || pop.name === 'highlight'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <div class="folio-swatches" x-show="pop.name === 'color'">
       <template x-for="swatch in textColors" :key="swatch.name">
-        <button type="button" class="folio-swatch" :style="'background:' + swatch.color" :aria-label="swatch.name" @click="applyColor(swatch.color)"></button>
+        <button type="button" class="folio-swatch" :style="{ background: swatch.color }" :aria-label="swatch.name" @click="applyColor(swatch.color)"></button>
       </template>
     </div>
     <div class="folio-swatches" x-show="pop.name === 'highlight'">
       <template x-for="swatch in highlights" :key="swatch.name">
-        <button type="button" class="folio-swatch" :style="'background:' + swatch.color" :aria-label="swatch.name" @click="applyHighlight(swatch)"></button>
+        <button type="button" class="folio-swatch" :style="{ background: swatch.color }" :aria-label="swatch.name" @click="applyHighlight(swatch)"></button>
       </template>
     </div>
   </div>
@@ -1937,46 +1967,46 @@ function le() {
 </template>
 `;
 }
-const he = "1.0.0";
-function ce(t) {
+const be = "1.0.0";
+function pe(t) {
   if (t.querySelector(".folio-shell")) return;
   const e = t.querySelector("textarea");
   if (!e) return;
   const o = document.createElement("div");
-  o.innerHTML = le();
+  o.innerHTML = de();
   const i = o.querySelector(".folio-shell");
   for (e.classList.add("folio-sync"), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, i.prepend(e); o.firstChild; ) t.append(o.firstChild);
   t.setAttribute("x-data", "folioEditor()"), t.dataset.folioReady = "1";
 }
-function et(t = document) {
-  t.querySelectorAll("[data-folio-root]:not([data-folio-ready])").forEach(ce);
+function it(t = document) {
+  t.querySelectorAll("[data-folio-root]:not([data-folio-ready])").forEach(pe);
 }
-let S = !1;
-function ue(t = window.Alpine) {
-  !t || S || (S = !0, t.data("folioEditor", te));
+let E = !1;
+function fe(t = window.Alpine) {
+  !t || E || (E = !0, t.data("folioEditor", ae));
 }
-function ot(t) {
-  window.Alpine && (ue(), et(), t && document.querySelectorAll("[data-folio-root]").forEach((e) => {
+function at(t) {
+  window.Alpine && (fe(), it(), t && document.querySelectorAll("[data-folio-root]").forEach((e) => {
     e._x_dataStack || window.Alpine.initTree(e);
   }));
 }
-document.addEventListener("alpine:init", () => ot(!1));
+document.addEventListener("alpine:init", () => at(!1));
 queueMicrotask(() => {
-  window.Alpine && !S && ot(!0);
+  window.Alpine && !E && at(!0);
 });
-function it() {
-  !window.Alpine || !S || (et(), document.querySelectorAll("[data-folio-root]").forEach((t) => {
+function st() {
+  !window.Alpine || !E || (it(), document.querySelectorAll("[data-folio-root]").forEach((t) => {
     t._x_dataStack || window.Alpine.initTree(t);
   }));
 }
-document.addEventListener("turbo:load", it);
-document.addEventListener("turbo:render", it);
-function E() {
-  re(document);
+document.addEventListener("turbo:load", st);
+document.addEventListener("turbo:render", st);
+function $() {
+  he(document);
 }
-document.addEventListener("folio:change", () => queueMicrotask(E));
-document.addEventListener("turbo:load", E);
-document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", E) : E();
+document.addEventListener("folio:change", () => queueMicrotask($));
+document.addEventListener("turbo:load", $);
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", $) : $();
 document.addEventListener("selectionchange", () => {
   document.querySelectorAll("[data-folio-ready]").forEach((t) => {
     var e, o, i;
@@ -1984,8 +2014,8 @@ document.addEventListener("selectionchange", () => {
   });
 });
 export {
-  et as boot,
-  ue as register,
-  w as sanitize,
-  he as version
+  it as boot,
+  fe as register,
+  C as sanitize,
+  be as version
 };

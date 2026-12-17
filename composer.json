@@ -1,6 +1,6 @@
 {
     "name": "romain-genin/symfony-folio",
-    "description": "Folio — éditeur WYSIWYG Alpine.js et Tailwind, avec bundle Symfony.",
+    "description": "Folio, éditeur WYSIWYG Alpine.js et Tailwind, avec bundle Symfony.",
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": ["wysiwyg", "editor", "alpinejs", "tailwindcss", "symfony", "form"],

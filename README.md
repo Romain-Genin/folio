@@ -91,7 +91,7 @@ L’événement `folio:change` remonte avec `{ html, text, words, characters }`.
 | Ctrl/⌘ E | Code |
 | Ctrl/⌘ K | Lien |
 | Ctrl/⌘ Shift 7 / 8 | Liste numérotée / à puces |
-| Ctrl/⌘ Alt 1–3 | Titres |
+| Ctrl/⌘ Alt 1-3 | Titres |
 | Ctrl/⌘ Z | Annuler |
 
 ## Images
@@ -140,7 +140,7 @@ Plusieurs fichiers d’un coup (import, collage ou dépôt) forment un seul bloc
 | `locale` | `fr` | `fr` ou `en` |
 | `mentions` | `[]` | `{id, label}` proposés après `@` |
 | `max_length` | `null` | Avertit et invalide le champ au-delà |
-| `typography` | `true` | `--` devient un tiret cadratin. `...` devient `…` dans tous les cas en français, et aussi dans les autres langues quand l’option est activée |
+| `typography` | `true` | `...` devient `…` en français dans tous les cas, et dans les autres langues quand l’option est activée |
 | `sanitize` | `true` | Nettoie le HTML à la soumission |
 | `readonly` | `false` | Affiche le texte sans la barre |
 

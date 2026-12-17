@@ -83,11 +83,11 @@ export function shellHtml() {
     </div>
   </div>
   <div class="folio-stage" x-ref="stage" @mousemove="onStageMove($event)" @mouseleave="handle.show = false">
-    <div class="folio-affordance" x-show="handle.show && !source && !config.readonly && featureOn('slash')" x-cloak :style="'top:' + handle.y + 'px'">
+    <div class="folio-affordance" x-show="handle.show && !source && !config.readonly && featureOn('slash')" x-cloak :style="{ top: handle.y + 'px' }">
       <button type="button" class="folio-mini" @mousedown.prevent @click="insertBelow()" :aria-label="t('insert')"><span x-html="icon('plus')"></span></button>
       <button type="button" class="folio-mini" @pointerdown.prevent="startDrag($event)" :aria-label="t('drag')"><span x-html="icon('grip')"></span></button>
     </div>
-    <div class="folio-drop-line" x-show="dragging" x-cloak :style="'top:' + dropLine + 'px'"></div>
+    <div class="folio-drop-line" x-show="dragging" x-cloak :style="{ top: dropLine + 'px' }"></div>
     <div class="folio-canvas" x-ref="canvas" x-show="!source" contenteditable="true" role="textbox" aria-multiline="true" :aria-label="t('canvas')" :data-placeholder="config.placeholder || t('placeholder')" spellcheck="true" @input="onInput()" @keydown="onKeydown($event)" @keyup="onKeyup($event)" @paste="onPaste($event)" @click="onCanvasClick($event)" @focus="prepareCanvas()" @compositionstart="composing = true" @compositionend="composing = false; onInput()"></div>
     <textarea class="folio-source" x-ref="source" x-show="source" x-cloak x-model="sourceText" spellcheck="false" :aria-label="t('sourceLabel')"></textarea>
   </div>
@@ -108,7 +108,7 @@ export function shellHtml() {
 </div>
 <template x-teleport="body">
   <div x-show="bubble.show" x-cloak>
-  <div class="folio-bubble" :class="{ flip: bubble.flip }" :style="'left:' + bubble.x + 'px;top:' + bubble.y + 'px'" @mousedown.prevent>
+  <div class="folio-bubble" :class="{ flip: bubble.flip }" :style="{ left: bubble.x + 'px', top: bubble.y + 'px' }" @mousedown.prevent>
     <button type="button" class="folio-btn" @click="run('bold')" :aria-pressed="!!active.bold" :aria-label="t('bold')"><span x-html="icon('bold')"></span></button>
     <button type="button" class="folio-btn" @click="run('italic')" :aria-pressed="!!active.italic" :aria-label="t('italic')"><span x-html="icon('italic')"></span></button>
     <button type="button" class="folio-btn" @click="run('underline')" :aria-pressed="!!active.underline" :aria-label="t('underline')"><span x-html="icon('underline')"></span></button>
@@ -119,7 +119,7 @@ export function shellHtml() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-menu" x-show="slash.open" x-cloak :class="{ dark: dark }" :style="'left:' + slash.x + 'px;top:' + slash.y + 'px'" @mousedown.prevent>
+  <div class="folio-menu" x-show="slash.open" x-cloak :class="{ dark: dark }" :style="{ left: slash.x + 'px', top: slash.y + 'px' }" @mousedown.prevent>
     <template x-for="(item, index) in slashItems" :key="item.id">
       <button type="button" :class="{ 'is-on': index === slash.index }" @click="applySlash(item)">
         <span class="folio-slash-icon" x-html="icon(item.icon)"></span>
@@ -130,7 +130,7 @@ export function shellHtml() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-menu" x-show="mention.open" x-cloak :class="{ dark: dark }" :style="'left:' + mention.x + 'px;top:' + mention.y + 'px'" @mousedown.prevent>
+  <div class="folio-menu" x-show="mention.open" x-cloak :class="{ dark: dark }" :style="{ left: mention.x + 'px', top: mention.y + 'px' }" @mousedown.prevent>
     <template x-for="(item, index) in mentionItems" :key="item.id">
       <button type="button" :class="{ 'is-on': index === mention.index }" @click="applyMention(item)">
         <span class="folio-slash-icon" x-html="icon('type')"></span>
@@ -140,7 +140,7 @@ export function shellHtml() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'link'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'link'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <label class="folio-field"><span x-text="t('linkUrl')"></span><input type="url" x-model="link.href" @keydown.enter.prevent="confirmLink()"></label>
     <label class="folio-check"><input type="checkbox" x-model="link.blank"><span x-text="t('linkBlank')"></span></label>
     <div class="folio-actions">
@@ -150,7 +150,7 @@ export function shellHtml() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'image'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'image'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <p class="folio-progress" x-show="image.batchTotal > 1" x-text="t('galleryProgress').replace('{n}', image.batchIndex).replace('{total}', image.batchTotal)"></p>
     <label class="folio-field" x-show="!image.batchTotal"><span x-text="t('imageUrl')"></span><input type="url" x-model="image.src"></label>
     <div class="folio-inline-actions" x-show="!image.batchTotal">
@@ -185,21 +185,21 @@ export function shellHtml() {
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'video'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'video'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <label class="folio-field"><span x-text="t('videoUrl')"></span><input type="url" x-model="video.url" @keydown.enter.prevent="confirmVideo()"></label>
     <button type="button" class="folio-primary" @click="confirmVideo()" x-text="t('apply')"></button>
   </div>
 </template>
 <template x-teleport="body">
-  <div class="folio-pop" x-show="pop.name === 'color' || pop.name === 'highlight'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
+  <div class="folio-pop" x-show="pop.name === 'color' || pop.name === 'highlight'" x-cloak :class="{ dark: dark }" :style="{ left: pop.x + 'px', top: pop.y + 'px' }">
     <div class="folio-swatches" x-show="pop.name === 'color'">
       <template x-for="swatch in textColors" :key="swatch.name">
-        <button type="button" class="folio-swatch" :style="'background:' + swatch.color" :aria-label="swatch.name" @click="applyColor(swatch.color)"></button>
+        <button type="button" class="folio-swatch" :style="{ background: swatch.color }" :aria-label="swatch.name" @click="applyColor(swatch.color)"></button>
       </template>
     </div>
     <div class="folio-swatches" x-show="pop.name === 'highlight'">
       <template x-for="swatch in highlights" :key="swatch.name">
-        <button type="button" class="folio-swatch" :style="'background:' + swatch.color" :aria-label="swatch.name" @click="applyHighlight(swatch)"></button>
+        <button type="button" class="folio-swatch" :style="{ background: swatch.color }" :aria-label="swatch.name" @click="applyHighlight(swatch)"></button>
       </template>
     </div>
   </div>

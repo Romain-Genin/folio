@@ -1,4 +1,6 @@
-import { embedUrl } from './sanitize.js'
+import { embedUrl, withoutEmDash } from './sanitize.js'
+
+const EM_DASH = String.fromCharCode(0x2014)
 
 const HEADINGS = new Set(['h1', 'h2', 'h3', 'h4', 'p'])
 
@@ -192,6 +194,20 @@ export function handleTab(canvas, event) {
   return false
 }
 
+export function stripEmDashes(root) {
+  if (!root) return
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  let node = walker.nextNode()
+  while (node) {
+    if (node.nodeValue.includes(EM_DASH)) node.nodeValue = withoutEmDash(node.nodeValue)
+    node = walker.nextNode()
+  }
+  root.querySelectorAll?.('[alt]').forEach((element) => {
+    const alt = element.getAttribute('alt') || ''
+    if (alt.includes(EM_DASH)) element.setAttribute('alt', withoutEmDash(alt))
+  })
+}
+
 export function applyInputRules(canvas, typography, locale = 'fr') {
   const block = closest(selectionAnchor(), 'p')
   if (!block || !canvas.contains(block) || block.closest('pre')) return false
@@ -216,11 +232,6 @@ export function applyInputRules(canvas, typography, locale = 'fr') {
 
   if (block.childNodes.length !== 1 || block.firstChild.nodeType !== Node.TEXT_NODE) return false
   const french = (locale || 'fr') === 'fr'
-  if (typography && / -- $/.test(text)) {
-    block.textContent = text.replace(/ -- $/, ' — ')
-    placeCaret(block, true)
-    return true
-  }
   if ((french || typography) && /\.\.\. $/.test(text)) {
     block.textContent = text.replace(/\.\.\. $/, '… ')
     placeCaret(block, true)
@@ -467,7 +478,7 @@ export function placeCaret(node, atEnd = false) {
 
 export function queryState(canvas) {
   const node = selectionAnchor()
-  if (!node || !canvas.contains(node)) return { inside: false }
+  if (!canvas || !node || !canvas.contains(node)) return { inside: false }
   const selection = window.getSelection()
   let marks = {}
   try {
@@ -661,7 +672,9 @@ function closest(node, selector) {
 }
 
 function selectionAnchor() {
-  return window.getSelection()?.anchorNode || null
+  const node = window.getSelection()?.anchorNode || null
+  if (!node) return null
+  return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement
 }
 
 function isVisuallyEmpty(block) {

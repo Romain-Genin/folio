@@ -1,6 +1,6 @@
 import { icon } from './icons.js'
 import { translate } from './i18n.js'
-import { prettyHtml, sanitize } from './sanitize.js'
+import { prettyHtml, sanitize, withoutEmDash } from './sanitize.js'
 import * as engine from './engine.js'
 
 const runtime = new WeakMap()
@@ -93,6 +93,20 @@ export function folioEditor() {
     textColors: TEXT_COLORS,
     highlights: HIGHLIGHTS,
     langs: LANGS,
+    // Déclarées ici : dans un x-data parent, Alpine range une propriété nouvelle sur la portée externe.
+    canvas: null,
+    input: null,
+    _booted: false,
+    _applying: false,
+    _docClick: null,
+    _errorTimer: null,
+    _ignoreOutside: false,
+    _mq: null,
+    _onScheme: null,
+    _range: null,
+    _raf: 0,
+    _themeLock: false,
+    _timer: null,
 
     init() {
       this.config = JSON.parse(this.$root.dataset.config || '{}')
@@ -335,6 +349,7 @@ export function folioEditor() {
 
     onInput() {
       if (this._applying || this.composing || this.config.readonly) return
+      engine.stripEmDashes(this.canvas)
       this.touchSlash()
       this.touchMention()
       clearTimeout(this._timer)
@@ -358,7 +373,7 @@ export function folioEditor() {
       this.commitHistory()
       if (html) document.execCommand('insertHTML', false, sanitize(html))
       else {
-        const blocks = text.split(/\n{2,}/).map((part) => `<p>${engine.escapeHtml(part).replaceAll('\n', '<br>')}</p>`).join('')
+        const blocks = withoutEmDash(text).split(/\n{2,}/).map((part) => `<p>${engine.escapeHtml(part).replaceAll('\n', '<br>')}</p>`).join('')
         document.execCommand('insertHTML', false, blocks || '<p><br></p>')
       }
       this.afterCommand()
@@ -648,7 +663,7 @@ export function folioEditor() {
 
     describedImage() {
       const decorative = !!this.image.decorative
-      const alt = decorative ? '' : this.image.alt.trim()
+      const alt = decorative ? '' : withoutEmDash(this.image.alt.trim())
       if (!decorative && alt === '') {
         this.fail(this.t('altRequired'))
         return null
@@ -881,6 +896,7 @@ export function folioEditor() {
     },
 
     refreshState() {
+      if (!this.canvas) return
       const state = engine.queryState(this.canvas)
       if (!state.inside) {
         this.bubble.show = false
