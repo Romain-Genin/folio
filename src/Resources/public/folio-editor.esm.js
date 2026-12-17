@@ -650,10 +650,10 @@ function wt(t, e) {
   const o = p();
   return !o || !t.contains(o) ? !1 : o.closest("pre") ? (e.preventDefault(), X("  "), !0) : o.closest("li") ? (e.preventDefault(), document.execCommand(e.shiftKey ? "outdent" : "indent"), !0) : !1;
 }
-function Ct(t, e) {
-  const o = b(p(), "p");
-  if (!o || !t.contains(o) || o.closest("pre")) return !1;
-  const i = o.textContent.replace(/\u00a0/g, " "), a = [
+function Ct(t, e, o = "fr") {
+  const i = b(p(), "p");
+  if (!i || !t.contains(i) || i.closest("pre")) return !1;
+  const a = i.textContent.replace(/\u00a0/g, " "), s = [
     [/^####\s$/, "h4"],
     [/^###\s$/, "h3"],
     [/^##\s$/, "h2"],
@@ -663,10 +663,12 @@ function Ct(t, e) {
     [/^1\.\s$/, "ol"],
     [/^\[\s?\]\s$/, "task"]
   ];
-  for (const [s, n] of a)
-    if (s.test(i))
-      return o.innerHTML = "<br>", f(o), k(t, n), !0;
-  return !e || o.childNodes.length !== 1 || o.firstChild.nodeType !== Node.TEXT_NODE ? !1 : / -- $/.test(i) ? (o.textContent = i.replace(/ -- $/, " — "), f(o, !0), !0) : /\.\.\. $/.test(i) ? (o.textContent = i.replace(/\.\.\. $/, "… "), f(o, !0), !0) : !1;
+  for (const [r, l] of s)
+    if (r.test(a))
+      return i.innerHTML = "<br>", f(i), k(t, l), !0;
+  if (i.childNodes.length !== 1 || i.firstChild.nodeType !== Node.TEXT_NODE) return !1;
+  const n = (o || "fr") === "fr";
+  return e && / -- $/.test(a) ? (i.textContent = a.replace(/ -- $/, " — "), f(i, !0), !0) : (n || e) && /\.\.\. $/.test(a) ? (i.textContent = a.replace(/\.\.\. $/, "… "), f(i, !0), !0) : !1;
 }
 function g(t, e) {
   var a, s;
@@ -1204,7 +1206,7 @@ function te() {
       t.preventDefault(), this.run(e);
     },
     onKeyup(t) {
-      t.key !== " " || this.config.readonly || this.source || Ct(this.canvas, this.config.typography !== !1) && this.afterCommand();
+      t.key !== " " || this.config.readonly || this.source || Ct(this.canvas, this.config.typography !== !1, this.config.locale || "fr") && this.afterCommand();
     },
     onInput() {
       this._applying || this.composing || this.config.readonly || (this.touchSlash(), this.touchMention(), clearTimeout(this._timer), this._timer = setTimeout(() => this.commitHistory(), 350), this.sync());

@@ -192,7 +192,7 @@ export function handleTab(canvas, event) {
   return false
 }
 
-export function applyInputRules(canvas, typography) {
+export function applyInputRules(canvas, typography, locale = 'fr') {
   const block = closest(selectionAnchor(), 'p')
   if (!block || !canvas.contains(block) || block.closest('pre')) return false
   const text = block.textContent.replace(/\u00a0/g, ' ')
@@ -214,13 +214,14 @@ export function applyInputRules(canvas, typography) {
     return true
   }
 
-  if (!typography || block.childNodes.length !== 1 || block.firstChild.nodeType !== Node.TEXT_NODE) return false
-  if (/ -- $/.test(text)) {
+  if (block.childNodes.length !== 1 || block.firstChild.nodeType !== Node.TEXT_NODE) return false
+  const french = (locale || 'fr') === 'fr'
+  if (typography && / -- $/.test(text)) {
     block.textContent = text.replace(/ -- $/, ' — ')
     placeCaret(block, true)
     return true
   }
-  if (/\.\.\. $/.test(text)) {
+  if ((french || typography) && /\.\.\. $/.test(text)) {
     block.textContent = text.replace(/\.\.\. $/, '… ')
     placeCaret(block, true)
     return true

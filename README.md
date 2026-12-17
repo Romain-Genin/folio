@@ -140,7 +140,7 @@ Plusieurs fichiers d’un coup (import, collage ou dépôt) forment un seul bloc
 | `locale` | `fr` | `fr` ou `en` |
 | `mentions` | `[]` | `{id, label}` proposés après `@` |
 | `max_length` | `null` | Avertit et invalide le champ au-delà |
-| `typography` | `true` | `--` devient un tiret cadratin, `...` des points de suspension |
+| `typography` | `true` | `--` devient un tiret cadratin. `...` devient `…` dans tous les cas en français, et aussi dans les autres langues quand l’option est activée |
 | `sanitize` | `true` | Nettoie le HTML à la soumission |
 | `readonly` | `false` | Affiche le texte sans la barre |
 

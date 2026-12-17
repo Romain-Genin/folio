@@ -330,7 +330,7 @@ export function folioEditor() {
 
     onKeyup(event) {
       if (event.key !== ' ' || this.config.readonly || this.source) return
-      if (engine.applyInputRules(this.canvas, this.config.typography !== false)) this.afterCommand()
+      if (engine.applyInputRules(this.canvas, this.config.typography !== false, this.config.locale || 'fr')) this.afterCommand()
     },
 
     onInput() {
