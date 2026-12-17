@@ -1,0 +1,26 @@
+{% block folio_wysiwyg_widget %}
+    {% set folio_config = {
+        placeholder: folio_placeholder,
+        toolbar: folio_toolbar,
+        uploadUrl: folio_upload_url,
+        uploadField: folio_upload_field,
+        csrfToken: folio_csrf_token,
+        minHeight: folio_min_height,
+        locale: folio_locale,
+        theme: folio_theme,
+        themeToggle: folio_theme_toggle,
+        mentions: folio_mentions,
+        maxLength: folio_max_length,
+        typography: folio_typography,
+        readonly: folio_readonly,
+        features: folio_features,
+    } %}
+    <div
+        class="folio-mount"
+        data-folio-root
+        data-config="{{ folio_config|json_encode|e('html_attr') }}"
+        style="--folio-min-height: {{ folio_min_height }}px"
+    >
+        <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
+    </div>
+{% endblock %}

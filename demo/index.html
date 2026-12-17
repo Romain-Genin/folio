@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — éditeur</title>
+  <link rel="stylesheet" href="../src/Resources/public/folio-editor.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(184, 92, 56, 0.08), transparent 50%),
+        #f3efe8;
+      color: #1f1a17;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 72px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 28px; }
+    .mark { margin: 0 0 8px; letter-spacing: 0.18em; text-transform: uppercase; font-size: 12px; color: #8a7e74; }
+    h1 { margin: 0; font-family: Palatino, Georgia, serif; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; }
+    header p { max-width: 34rem; margin: 0; color: #6f655d; line-height: 1.5; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr); gap: 22px; align-items: start; }
+    .side { padding: 18px 18px 8px; border: 1px solid #e7dfd6; border-radius: 18px; background: rgba(255, 252, 248, 0.7); }
+    .side h2 { margin: 0 0 8px; font-family: Palatino, Georgia, serif; font-weight: 500; font-size: 1.4rem; }
+    .side p, .side li { color: #6f655d; font-size: 14px; line-height: 1.5; }
+    form { margin-top: 18px; }
+    button[type="submit"] {
+      margin-top: 14px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #1f1a17;
+      color: #fbf8f3;
+      cursor: pointer;
+    }
+    #sent { margin-top: 14px; white-space: pre-wrap; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #3f362f; }
+    @media (max-width: 860px) {
+      .layout, header { grid-template-columns: 1fr; display: grid; }
+      header { align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="mark">Folio</p>
+        <h1>Une page, pas une barre d’outils.</h1>
+      </div>
+      <p>Éditeur riche Alpine.js et Tailwind. Tapez <strong>/</strong> pour insérer un bloc, sélectionnez du texte pour le menu flottant, ou glissez une image dans la page.</p>
+    </header>
+    <div class="layout">
+      <form id="page">
+        <div
+          data-folio-root
+          data-config='{"locale":"fr","toolbar":"full","theme":"auto","themeToggle":true,"placeholder":"Écrivez, ou tapez / pour insérer un bloc…","typography":true,"mentions":[{"id":"camille","label":"Camille"},{"id":"jonas","label":"Jonas"},{"id":"atelier","label":"Atelier"}]}'
+        >
+          <textarea name="content"><h1>Le carnet</h1><p>Un éditeur pensé comme une page. Sélectionnez une phrase pour la <strong>mettre en forme</strong>, ou appelez <span class="folio-mention" contenteditable="false" data-mention="camille">@Camille</span> avec arobase.</p><blockquote><p>La typographie rend le langage visible.</p></blockquote><ul><li>Raccourcis : <code>#</code>, <code>-</code>, <code>&gt;</code> puis espace</li><li>Images, tableaux, vidéos et encadrés</li></ul></textarea>
+        </div>
+        <button type="submit">Lire le HTML qui serait envoyé</button>
+        <pre id="sent"></pre>
+      </form>
+      <aside class="side">
+        <h2>Aperçu public</h2>
+        <p>Le HTML nettoyé, avec les mêmes styles que la page publiée.</p>
+        <article id="preview" class="folio-content"></article>
+      </aside>
+    </div>
+  </main>
+  <script src="../src/Resources/public/folio-editor.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js" defer></script>
+  <script>
+    document.addEventListener('folio:change', (event) => {
+      const preview = document.querySelector('#preview')
+      if (preview) preview.innerHTML = event.detail.html
+    })
+    document.querySelector('#page').addEventListener('submit', (event) => {
+      event.preventDefault()
+      document.querySelector('#sent').textContent = new FormData(event.currentTarget).get('content')
+    })
+  </script>
+</body>
+</html>
