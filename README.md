@@ -1,16 +1,17 @@
 # Folio
 
+[![Packagist](https://img.shields.io/packagist/v/romain-genin/symfony-folio.svg)](https://packagist.org/packages/romain-genin/symfony-folio)
+
 Éditeur WYSIWYG pour PHP et Symfony. L’interface est écrite avec Tailwind CSS 4 et Alpine.js : page crème, typographie serif, menu flottant à la sélection, commandes `/`, et une barre d’outils qui reste lisible.
 
-Code source : [github.com/Romain-Genin/folio](https://github.com/Romain-Genin/folio).
+Paquet : [packagist.org/packages/romain-genin/symfony-folio](https://packagist.org/packages/romain-genin/symfony-folio). Code source : [github.com/Romain-Genin/folio](https://github.com/Romain-Genin/folio).
 
 Le paquet Composer livre le JavaScript et la CSS déjà compilés. Symfony n’a pas besoin de Node pour l’utiliser.
 
 ## Installation
 
 ```bash
-composer config repositories.folio vcs https://github.com/Romain-Genin/folio
-composer require folio/wysiwyg
+composer require romain-genin/symfony-folio
 ```
 
 Enregistrez le bundle si Flex ne le fait pas :

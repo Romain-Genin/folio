@@ -1,5 +1,5 @@
 {
-    "name": "folio/wysiwyg",
+    "name": "romain-genin/symfony-folio",
     "description": "Folio — éditeur WYSIWYG Alpine.js et Tailwind, avec bundle Symfony.",
     "type": "symfony-bundle",
     "license": "MIT",
