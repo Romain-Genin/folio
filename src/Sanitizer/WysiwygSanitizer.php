@@ -41,7 +41,7 @@ final class WysiwygSanitizer
         'tr' => [],
         'th' => ['colspan', 'rowspan', 'style'],
         'td' => ['colspan', 'rowspan', 'style'],
-        'img' => ['src', 'alt', 'width', 'height', 'style'],
+        'img' => ['src', 'alt', 'width', 'height', 'style', 'data-decorative'],
         'figure' => ['class', 'data-align', 'contenteditable'],
         'figcaption' => ['data-placeholder'],
         'mark' => ['data-color', 'style'],
@@ -49,7 +49,7 @@ final class WysiwygSanitizer
         'sub' => [],
         'sup' => [],
         'aside' => ['class', 'data-tone'],
-        'div' => [],
+        'div' => ['class', 'data-layout', 'data-lightbox'],
         'button' => ['type', 'class', 'contenteditable', 'aria-label'],
         'iframe' => ['src', 'title', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy'],
     ];
@@ -141,7 +141,7 @@ final class WysiwygSanitizer
             return;
         }
 
-        if ($tag === 'div' && self::parentTag($element) !== 'li') {
+        if ($tag === 'div' && !self::isGallery($element) && self::parentTag($element) !== 'li') {
             $element = self::rename($element, 'p');
             $tag = 'p';
         }
@@ -185,6 +185,7 @@ final class WysiwygSanitizer
             'code' => self::filterCode($element),
             'table' => self::keepClass($element, 'folio-table'),
             'figure' => self::filterFigure($element),
+            'div' => self::filterDiv($element),
             'aside' => self::filterCallout($element),
             'button' => self::filterButton($element),
             'th', 'td' => self::filterSpan($element),
@@ -222,7 +223,13 @@ final class WysiwygSanitizer
         }
 
         $element->setAttribute('src', $src);
-        $element->setAttribute('alt', self::plain($element->getAttribute('alt'), 300));
+        if ($element->getAttribute('data-decorative') === 'true') {
+            $element->setAttribute('alt', '');
+            $element->setAttribute('data-decorative', 'true');
+        } else {
+            $element->removeAttribute('data-decorative');
+            $element->setAttribute('alt', self::plain($element->getAttribute('alt'), 300));
+        }
         self::filterDimension($element, 'width');
         self::filterDimension($element, 'height');
         if ($element->hasAttribute('style')) {
@@ -345,6 +352,39 @@ final class WysiwygSanitizer
         }
     }
 
+    private static function isGallery(\DOMElement $element): bool
+    {
+        $classes = preg_split('/\s+/', trim($element->getAttribute('class'))) ?: [];
+
+        return \in_array('gallery', $classes, true);
+    }
+
+    private static function filterDiv(\DOMElement $element): void
+    {
+        if (!self::isGallery($element)) {
+            $element->removeAttribute('class');
+            $element->removeAttribute('data-layout');
+            $element->removeAttribute('data-lightbox');
+
+            return;
+        }
+
+        $element->setAttribute('class', 'gallery');
+        $element->setAttribute('data-layout', $element->getAttribute('data-layout') === 'slider' ? 'slider' : 'grid');
+        if ($element->getAttribute('data-lightbox') === 'true') {
+            $element->setAttribute('data-lightbox', 'true');
+        } else {
+            $element->removeAttribute('data-lightbox');
+        }
+
+        foreach (iterator_to_array($element->childNodes) as $child) {
+            if ($child instanceof \DOMElement && strtolower($child->nodeName) === 'figure' && $child->getElementsByTagName('img')->length > 0) {
+                continue;
+            }
+            $element->removeChild($child);
+        }
+    }
+
     private static function filterFigure(\DOMElement $element): void
     {
         if ($element->getAttribute('class') === 'folio-embed') {
@@ -430,6 +470,10 @@ final class WysiwygSanitizer
         }
 
         if ($tag === 'img' && !$element->hasAttribute('src')) {
+            return true;
+        }
+
+        if ($tag === 'div' && $element->getAttribute('class') === 'gallery' && $element->getElementsByTagName('img')->length === 0) {
             return true;
         }
 

@@ -87,7 +87,7 @@ export function folioEditor() {
     mention: { open: false, query: '', x: 0, y: 0, index: 0 },
     pop: { name: null, x: 0, y: 0 },
     link: { href: '', blank: false, existing: false },
-    image: { src: '', alt: '', width: '100', align: 'center', name: '', existing: false },
+    image: { src: '', alt: '', width: '100', align: 'center', name: '', existing: false, decorative: false, gallery: false, layout: 'grid', lightbox: false, batchIndex: 0, batchTotal: 0 },
     video: { url: '' },
     handle: { show: false, y: 0 },
     textColors: TEXT_COLORS,
@@ -349,7 +349,7 @@ export function folioEditor() {
       const images = [...data.files].filter((file) => file.type.startsWith('image/'))
       if (images.length) {
         event.preventDefault()
-        images.forEach((file) => this.insertImageFile(file))
+        this.queueFiles(images)
         return
       }
       event.preventDefault()
@@ -366,7 +366,8 @@ export function folioEditor() {
 
     onDrop(event) {
       this.dragover = false
-      ;[...event.dataTransfer.files].filter((file) => file.type.startsWith('image/')).forEach((file) => this.insertImageFile(file))
+      const images = [...event.dataTransfer.files].filter((file) => file.type.startsWith('image/'))
+      if (images.length) this.queueFiles(images)
     },
 
     onCanvasClick(event) {
@@ -450,18 +451,97 @@ export function folioEditor() {
     },
 
     onFile(event) {
-      const file = event.target.files?.[0]
+      const files = [...(event.target.files || [])]
       event.target.value = ''
-      if (!file) return
-      memory(this).file = file
-      this.image.name = file.name
+      if (!files.length) return
+      if (files.length === 1 && this.pop.name === 'image' && !this.image.batchTotal) {
+        memory(this).file = files[0]
+        this.image.name = files[0].name
+        return
+      }
+      this.queueFiles(files)
     },
 
-    async insertImageFile(file) {
-      const src = await this.upload(file)
-      if (!src) return
+    async queueFiles(files) {
+      const ready = []
+      for (const file of files) {
+        const src = await this.upload(file)
+        if (src) ready.push({ src, name: file.name })
+      }
+      if (!ready.length) return
+      const store = memory(this)
+      store.queue = ready
+      store.accepted = []
+      store.layout = 'grid'
+      store.lightbox = false
+      this.promptQueued()
+    },
+
+    promptQueued() {
+      const store = memory(this)
+      const queue = store.queue || []
+      const item = queue[0]
+      if (!item) {
+        this.flushQueued()
+        return
+      }
+      const accepted = store.accepted?.length || 0
+      const total = queue.length + accepted
+      this.image = {
+        src: item.src,
+        alt: '',
+        decorative: false,
+        width: '100',
+        align: 'center',
+        name: item.name,
+        existing: false,
+        gallery: total > 1,
+        layout: store.layout === 'slider' ? 'slider' : 'grid',
+        lightbox: !!store.lightbox,
+        batchIndex: accepted + 1,
+        batchTotal: total,
+      }
+      memory(this).file = null
+      this.error = ''
+      this.openPop('image')
+    },
+
+    skipQueued() {
+      const store = memory(this)
+      store.queue?.shift()
+      if (!store.queue?.length) this.flushQueued()
+      else this.promptQueued()
+    },
+
+    flushQueued() {
+      const store = memory(this)
+      const accepted = store.accepted || []
+      const layout = store.layout === 'slider' ? 'slider' : 'grid'
+      const lightbox = !!store.lightbox
+      store.queue = []
+      store.accepted = []
+      this.pop.name = null
+      if (!accepted.length) return
+      this.restoreSelection()
       this.commitHistory()
-      engine.insertBlock(this.canvas, engine.imageHtml({ src, alt: file.name.replace(/\.[^.]+$/, '') }))
+      if (accepted.length === 1) {
+        const item = accepted[0]
+        const node = engine.insertBlock(this.canvas, engine.imageHtml({
+          src: item.src,
+          alt: item.alt,
+          decorative: item.decorative,
+          width: this.image.width,
+          align: this.image.align,
+        }))
+        if (node) node.dataset.align = this.image.align || 'center'
+      } else {
+        const figures = accepted.map((item) => engine.imageHtml({
+          src: item.src,
+          alt: item.alt,
+          decorative: item.decorative,
+        })).join('')
+        engine.insertBlock(this.canvas, engine.galleryHtml(figures, { layout, lightbox }))
+      }
       this.afterCommand()
     },
 
@@ -542,22 +622,57 @@ export function folioEditor() {
     },
 
     openImage(figure) {
+      if (memory(this).queue?.length) return
       const image = figure?.querySelector?.('img')
       const src = image?.getAttribute('src') || ''
+      const gallery = figure?.closest?.('.gallery')
+      const decorative = image?.getAttribute('data-decorative') === 'true'
+      const styled = image?.style?.width || ''
       this.image = {
         src: src.startsWith('data:') ? '' : src,
-        alt: image?.alt || '',
-        width: (image?.getAttribute('width') || '100').replace('%', ''),
+        alt: decorative ? '' : (image?.getAttribute('alt') || ''),
+        width: (styled || image?.getAttribute('width') || '100').replace('%', ''),
         align: figure?.dataset.align || 'center',
         name: '',
         existing: !!image,
+        decorative,
+        gallery: !!gallery,
+        layout: gallery?.dataset.layout === 'slider' ? 'slider' : 'grid',
+        lightbox: gallery?.getAttribute('data-lightbox') === 'true',
+        batchIndex: 0,
+        batchTotal: 0,
       }
       memory(this).file = null
       this.openPop('image')
     },
 
+    describedImage() {
+      const decorative = !!this.image.decorative
+      const alt = decorative ? '' : this.image.alt.trim()
+      if (!decorative && alt === '') {
+        this.fail(this.t('altRequired'))
+        return null
+      }
+      this.error = ''
+      return { decorative, alt }
+    },
+
     async confirmImage() {
-      const file = memory(this).file
+      const store = memory(this)
+      if (store.queue?.length) {
+        const described = this.describedImage()
+        if (!described) return
+        store.layout = this.image.layout === 'slider' ? 'slider' : 'grid'
+        store.lightbox = !!this.image.lightbox
+        store.accepted.push({ src: this.image.src, alt: described.alt, decorative: described.decorative })
+        store.queue.shift()
+        if (store.queue.length) this.promptQueued()
+        else this.flushQueued()
+        return
+      }
+      const described = this.describedImage()
+      if (!described) return
+      const file = store.file
       let src = this.image.src.trim()
       if (file) src = await this.upload(file) || ''
       const figure = this.canvas.querySelector('figure.folio-figure.is-selected')
@@ -574,20 +689,30 @@ export function folioEditor() {
       if (figure) {
         const image = figure.querySelector('img')
         if (src && image) image.src = src
-        figure.dataset.align = this.image.align || 'center'
+        if (!figure.closest('.gallery')) figure.dataset.align = this.image.align || 'center'
         if (image) {
-          image.alt = this.image.alt || ''
-          if (this.image.width) image.style.width = `${this.image.width}%`
+          image.alt = described.alt
+          if (described.decorative) image.setAttribute('data-decorative', 'true')
+          else image.removeAttribute('data-decorative')
+          if (!figure.closest('.gallery') && this.image.width) image.style.width = `${this.image.width}%`
+        }
+        const gallery = figure.closest('.gallery')
+        if (gallery) {
+          gallery.dataset.layout = this.image.layout === 'slider' ? 'slider' : 'grid'
+          if (this.image.lightbox) gallery.setAttribute('data-lightbox', 'true')
+          else gallery.removeAttribute('data-lightbox')
         }
       } else {
         const node = engine.insertBlock(this.canvas, engine.imageHtml({
           src,
-          alt: this.image.alt,
+          alt: described.alt,
+          decorative: described.decorative,
           width: this.image.width,
+          align: this.image.align,
         }))
         if (node) node.dataset.align = this.image.align || 'center'
       }
-      memory(this).file = null
+      store.file = null
       this.pop.name = null
       this.afterCommand()
     },
@@ -870,11 +995,16 @@ export function folioEditor() {
     },
 
     closeTransient() {
+      const queued = memory(this).queue?.length || 0
       this.blockMenu = false
       this.pop.name = null
       this.slash.open = false
       this.mention.open = false
       this.shortcuts = false
+      if (queued) {
+        memory(this).queue = []
+        this.flushQueued()
+      }
     },
 
     fail(message) {

@@ -111,6 +111,7 @@ export function command(canvas, name, value) {
 
 export function normalize(canvas) {
   canvas.querySelectorAll(':scope > div').forEach((div) => {
+    if (div.classList.contains('gallery')) return
     const paragraph = document.createElement('p')
     paragraph.innerHTML = div.innerHTML || '<br>'
     div.replaceWith(paragraph)
@@ -278,10 +279,19 @@ export function applyLink(href, blank) {
   }
 }
 
-export function imageHtml({ src, alt = '', width = '' }) {
+export function imageHtml({ src, alt = '', width = '', align = 'center', decorative = false }) {
   const number = String(width).replace('%', '')
   const size = /^\d{1,4}$/.test(number) ? ` style="width: ${number}%"` : ''
-  return `<figure class="folio-figure" data-align="center"><img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}"${size}><figcaption data-placeholder="Légende"></figcaption></figure>`
+  const safeAlign = ['left', 'center', 'right'].includes(align) ? align : 'center'
+  const flag = decorative ? ' data-decorative="true"' : ''
+  const label = decorative ? '' : alt
+  return `<figure class="folio-figure" data-align="${safeAlign}"><img src="${escapeAttr(src)}" alt="${escapeAttr(label)}"${flag}${size}><figcaption data-placeholder="Légende"></figcaption></figure>`
+}
+
+export function galleryHtml(figures, { layout = 'grid', lightbox = false } = {}) {
+  const mode = layout === 'slider' ? 'slider' : 'grid'
+  const light = lightbox ? ' data-lightbox="true"' : ''
+  return `<div class="gallery" data-layout="${mode}"${light}>${figures}</div>`
 }
 
 export function videoHtml(src) {
@@ -303,8 +313,17 @@ export function updateFigure(canvas, { alt, width, align }) {
 export function removeSelectedFigure(canvas) {
   const figure = canvas.querySelector('figure.is-selected')
   if (!figure) return false
+  const gallery = figure.parentElement?.classList.contains('gallery') ? figure.parentElement : null
   const paragraph = document.createElement('p')
   paragraph.innerHTML = '<br>'
+  if (gallery) {
+    figure.remove()
+    if (!gallery.querySelector('figure')) {
+      gallery.replaceWith(paragraph)
+      placeCaret(paragraph)
+    }
+    return true
+  }
   figure.replaceWith(paragraph)
   placeCaret(paragraph)
   return true

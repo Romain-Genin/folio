@@ -104,7 +104,7 @@ export function shellHtml() {
       <button type="button" class="folio-text-btn" x-show="config.themeToggle !== false" @click="toggleTheme()" :aria-label="t('theme')"><span x-html="icon(dark ? 'sun' : 'moon')"></span></button>
     </p>
   </footer>
-  <input class="folio-file" x-ref="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" @change="onFile($event)">
+  <input class="folio-file" x-ref="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" multiple @change="onFile($event)">
 </div>
 <template x-teleport="body">
   <div x-show="bubble.show" x-cloak>
@@ -151,21 +151,36 @@ export function shellHtml() {
 </template>
 <template x-teleport="body">
   <div class="folio-pop" x-show="pop.name === 'image'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
-    <label class="folio-field"><span x-text="t('imageUrl')"></span><input type="url" x-model="image.src"></label>
-    <div class="folio-inline-actions">
+    <p class="folio-progress" x-show="image.batchTotal > 1" x-text="t('galleryProgress').replace('{n}', image.batchIndex).replace('{total}', image.batchTotal)"></p>
+    <label class="folio-field" x-show="!image.batchTotal"><span x-text="t('imageUrl')"></span><input type="url" x-model="image.src"></label>
+    <div class="folio-inline-actions" x-show="!image.batchTotal">
       <button type="button" class="folio-ghost" @click="$refs.file.click()" x-text="t('upload')"></button>
       <span class="folio-file-name" x-show="image.name" x-text="image.name"></span>
     </div>
-    <label class="folio-field"><span x-text="t('imageAlt')"></span><input type="text" x-model="image.alt"></label>
-    <label class="folio-field"><span x-text="t('imageWidth')"></span><input type="range" min="30" max="100" step="5" x-model="image.width"></label>
-    <div class="folio-inline-actions" style="margin-bottom:10px">
+    <p class="folio-file-name" x-show="image.batchTotal" x-text="image.name"></p>
+    <label class="folio-field"><span x-text="t('imageAlt')"></span><input type="text" x-model="image.alt" :disabled="image.decorative" @keydown.enter.prevent="confirmImage()"></label>
+    <label class="folio-check"><input type="checkbox" x-model="image.decorative"><span x-text="t('imageDecorative')"></span></label>
+    <p class="folio-hint" x-show="image.decorative" x-text="t('imageDecorativeHint')"></p>
+    <div x-show="image.gallery">
+      <div class="folio-field">
+        <span x-text="t('galleryLayout')"></span>
+        <div class="folio-inline-actions">
+          <button type="button" class="folio-ghost" @click="image.layout = 'grid'" :aria-pressed="image.layout === 'grid'" x-text="t('galleryGrid')"></button>
+          <button type="button" class="folio-ghost" @click="image.layout = 'slider'" :aria-pressed="image.layout === 'slider'" x-text="t('gallerySlider')"></button>
+        </div>
+      </div>
+      <label class="folio-check"><input type="checkbox" x-model="image.lightbox"><span x-text="t('galleryLightbox')"></span></label>
+    </div>
+    <label class="folio-field" x-show="!image.gallery"><span x-text="t('imageWidth')"></span><input type="range" min="30" max="100" step="5" x-model="image.width"></label>
+    <div class="folio-inline-actions" x-show="!image.gallery" style="margin-bottom:10px">
       <button type="button" class="folio-btn" @click="image.align = 'left'" :aria-pressed="image.align === 'left'" :aria-label="t('alignLeft')"><span x-html="icon('alignLeft')"></span></button>
       <button type="button" class="folio-btn" @click="image.align = 'center'" :aria-pressed="image.align === 'center'" :aria-label="t('alignCenter')"><span x-html="icon('alignCenter')"></span></button>
       <button type="button" class="folio-btn" @click="image.align = 'right'" :aria-pressed="image.align === 'right'" :aria-label="t('alignRight')"><span x-html="icon('alignRight')"></span></button>
     </div>
     <div class="folio-actions">
       <button type="button" class="folio-primary" @click="confirmImage()" x-text="t('apply')"></button>
-      <button type="button" class="folio-ghost" x-show="active.figure" @click="deleteFigure()" x-text="t('delete')"></button>
+      <button type="button" class="folio-ghost" x-show="image.batchTotal > 1" @click="skipQueued()" x-text="t('gallerySkip')"></button>
+      <button type="button" class="folio-ghost" x-show="active.figure && !image.batchTotal" @click="deleteFigure()" x-text="t('delete')"></button>
     </div>
   </div>
 </template>

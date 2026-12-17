@@ -73,6 +73,36 @@ final class WysiwygSanitizerTest extends TestCase
         self::assertStringNotContainsString('onclick', $clean);
     }
 
+    public function testKeepsGalleryAndDecorativeAlt(): void
+    {
+        $clean = WysiwygSanitizer::clean(
+            '<div class="gallery extra" data-layout="slider" data-lightbox="true" onclick="alert(1)">'
+            .'<figure class="folio-figure"><img src="/uploads/a.jpg" alt="Le tombant"></figure>'
+            .'<figure class="folio-figure"><img src="/uploads/b.jpg" alt="Ignoré" data-decorative="true"></figure>'
+            .'<p>hors galerie</p>'
+            .'</div>'
+            .'<div class="note">Texte</div>'
+            .'<div class="gallery" data-layout="javascript" data-lightbox="false"><figure class="folio-figure"><img src="/uploads/c.jpg" alt="Seule" data-decorative="yes"></figure></div>'
+        );
+
+        self::assertStringContainsString('<div class="gallery" data-layout="slider" data-lightbox="true">', $clean);
+        self::assertStringContainsString('alt="Le tombant"', $clean);
+        self::assertStringContainsString('alt="" data-decorative="true"', $clean);
+        self::assertStringNotContainsString('Ignoré', $clean);
+        self::assertStringNotContainsString('hors galerie', $clean);
+        self::assertStringNotContainsString('onclick', $clean);
+        self::assertStringContainsString('<p>Texte</p>', $clean);
+        self::assertStringContainsString('data-layout="grid"', $clean);
+        self::assertStringContainsString('alt="Seule"', $clean);
+        self::assertStringNotContainsString('data-lightbox="false"', $clean);
+        self::assertStringNotContainsString('data-decorative="yes"', $clean);
+    }
+
+    public function testDropsEmptyGallery(): void
+    {
+        self::assertSame('', WysiwygSanitizer::clean('<div class="gallery"><p>vide</p></div>'));
+    }
+
     public function testPreservesUtf8AndClearsEmptyDocument(): void
     {
         self::assertStringContainsString('Éditorial', WysiwygSanitizer::clean('<p>Éditorial</p>'));

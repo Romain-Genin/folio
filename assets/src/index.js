@@ -1,5 +1,6 @@
 import '../css/folio.css'
 import { folioEditor } from './component.js'
+import { enhanceGalleries } from './gallery.js'
 import { sanitize } from './sanitize.js'
 import { shellHtml } from './template.js'
 
@@ -60,6 +61,15 @@ function activateNewEditors() {
 
 document.addEventListener('turbo:load', activateNewEditors)
 document.addEventListener('turbo:render', activateNewEditors)
+
+function refreshGalleries() {
+  enhanceGalleries(document)
+}
+
+document.addEventListener('folio:change', () => queueMicrotask(refreshGalleries))
+document.addEventListener('turbo:load', refreshGalleries)
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshGalleries)
+else refreshGalleries()
 
 document.addEventListener('selectionchange', () => {
   document.querySelectorAll('[data-folio-ready]').forEach((element) => {

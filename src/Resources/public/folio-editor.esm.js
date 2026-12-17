@@ -1,4 +1,4 @@
-const tt = {
+const nt = {
   bold: '<path d="M7 5.5h6.2a3.2 3.2 0 0 1 0 6.4H7z"/><path d="M7 11.9h7.2a3.3 3.3 0 0 1 0 6.6H7z"/>',
   italic: '<path d="M15 5H9"/><path d="M15 19H9"/><path d="M14 5 10 19"/>',
   underline: '<path d="M7 4.5v6.2a5 5 0 0 0 10 0V4.5"/><path d="M6 19.5h12"/>',
@@ -43,10 +43,10 @@ const tt = {
   type: '<path d="M5 6h14"/><path d="M12 6v12"/>',
   external: '<path d="M10 6H6v12h12v-4"/><path d="M13 5h6v6"/><path d="M19 5 11 13"/>'
 };
-function et(t) {
-  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tt[t] || ""}</svg>`;
+function rt(t) {
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nt[t] || ""}</svg>`;
 }
-const U = {
+const Q = {
   fr: {
     canvas: "Zone d’édition",
     toolbar: "Mise en forme",
@@ -100,6 +100,15 @@ const U = {
     cancel: "Fermer",
     imageUrl: "Adresse de l’image",
     imageAlt: "Texte alternatif",
+    imageDecorative: "Image décorative",
+    imageDecorativeHint: "Elle n’apporte rien au texte : le lecteur d’écran l’ignore.",
+    altRequired: "Décrivez l’image, ou cochez « image décorative ».",
+    galleryProgress: "Photo {n} sur {total}",
+    galleryLayout: "Présentation",
+    galleryGrid: "Grille",
+    gallerySlider: "Défilement",
+    galleryLightbox: "Ouvrir en grand au clic",
+    gallerySkip: "Passer cette photo",
     imageWidth: "Largeur",
     upload: "Importer",
     videoUrl: "Lien YouTube ou Vimeo",
@@ -212,6 +221,15 @@ const U = {
     cancel: "Close",
     imageUrl: "Image address",
     imageAlt: "Alternative text",
+    imageDecorative: "Decorative image",
+    imageDecorativeHint: "It adds nothing to the text: screen readers skip it.",
+    altRequired: "Describe the image, or mark it as decorative.",
+    galleryProgress: "Photo {n} of {total}",
+    galleryLayout: "Layout",
+    galleryGrid: "Grid",
+    gallerySlider: "Slider",
+    galleryLightbox: "Open large on click",
+    gallerySkip: "Skip this photo",
     imageWidth: "Width",
     upload: "Upload",
     videoUrl: "YouTube or Vimeo link",
@@ -272,11 +290,11 @@ const U = {
     insert: "Insert below"
   }
 };
-function ot(t, e) {
+function lt(t, e) {
   var o;
-  return ((o = U[t]) == null ? void 0 : o[e]) || U.fr[e] || e;
+  return ((o = Q[t]) == null ? void 0 : o[e]) || Q.fr[e] || e;
 }
-const it = /* @__PURE__ */ new Set([
+const ct = /* @__PURE__ */ new Set([
   "script",
   "style",
   "noscript",
@@ -291,7 +309,7 @@ const it = /* @__PURE__ */ new Set([
   "link",
   "svg",
   "math"
-]), nt = /* @__PURE__ */ new Set([
+]), ut = /* @__PURE__ */ new Set([
   "p",
   "br",
   "h1",
@@ -327,47 +345,48 @@ const it = /* @__PURE__ */ new Set([
   "div",
   "button",
   "iframe"
-]), st = /* @__PURE__ */ new Set(["p", "h1", "h2", "h3", "h4", "blockquote", "li", "td", "th"]);
-function x(t) {
+]), ht = /* @__PURE__ */ new Set(["p", "h1", "h2", "h3", "h4", "blockquote", "li", "td", "th"]);
+function w(t) {
   if (!t || !t.trim()) return "";
   const e = t.length > 5e5 ? t.slice(0, 5e5) : t, o = new DOMParser().parseFromString(`<body>${e}</body>`, "text/html");
-  [...o.body.childNodes].forEach((n) => {
-    n.nodeType === Node.ELEMENT_NODE ? F(n) : n.nodeType !== Node.TEXT_NODE && n.remove();
+  [...o.body.childNodes].forEach((a) => {
+    a.nodeType === Node.ELEMENT_NODE ? j(a) : a.nodeType !== Node.TEXT_NODE && a.remove();
   });
   const i = o.body.innerHTML.trim();
   return /^(?:<p>(?:<br\s*\/?>|&nbsp;|\s)*<\/p>\s*)+$/i.test(i) ? "" : i;
 }
-function at(t) {
-  return x(t).replace(/>(\s*)</g, `>
+function dt(t) {
+  return w(t).replace(/>(\s*)</g, `>
 <`);
 }
-function F(t) {
-  var i;
+function j(t) {
+  var a;
   let e = t.tagName.toLowerCase();
-  if (it.has(e)) {
+  if (ct.has(e)) {
     t.remove();
     return;
   }
   if (e === "font") {
-    const n = t.getAttribute("color") || "";
-    t = O(t, "span"), P(n) && t.setAttribute("style", `color: ${n}`), e = "span";
+    const s = t.getAttribute("color") || "";
+    t = D(t, "span"), K(s) && t.setAttribute("style", `color: ${s}`), e = "span";
   }
   const o = { b: "strong", i: "em", strike: "s", del: "s", h5: "h4", h6: "h4" };
-  if (o[e] && (t = O(t, o[e]), e = o[e]), [...t.childNodes].forEach((n) => {
-    n.nodeType === Node.ELEMENT_NODE ? F(n) : n.nodeType !== Node.TEXT_NODE && n.remove();
-  }), !nt.has(e)) {
-    q(t);
+  if (o[e] && (t = D(t, o[e]), e = o[e]), [...t.childNodes].forEach((s) => {
+    s.nodeType === Node.ELEMENT_NODE ? j(s) : s.nodeType !== Node.TEXT_NODE && s.remove();
+  }), !ut.has(e)) {
+    I(t);
     return;
   }
-  if (e === "div" && ((i = t.parentElement) == null ? void 0 : i.tagName.toLowerCase()) !== "li" && (t = O(t, "p"), e = "p"), rt(t, e), lt(t, e)) {
-    e === "iframe" || e === "button" ? t.remove() : q(t);
+  const i = e === "div" && (t.getAttribute("class") || "").split(/\s+/).includes("gallery");
+  if (e === "div" && !i && ((a = t.parentElement) == null ? void 0 : a.tagName.toLowerCase()) !== "li" && (t = D(t, "p"), e = "p"), pt(t, e), ft(t, e)) {
+    e === "iframe" || e === "button" ? t.remove() : I(t);
     return;
   }
-  e === "span" && t.attributes.length === 0 && q(t);
+  e === "span" && t.attributes.length === 0 && I(t);
 }
-function rt(t, e) {
-  var D;
-  const o = t.getAttribute("style"), i = t.getAttribute("href"), n = t.getAttribute("src"), s = t.getAttribute("alt"), a = t.getAttribute("title"), r = t.getAttribute("width"), l = t.getAttribute("height"), u = t.getAttribute("target"), H = t.getAttribute("colspan"), S = t.getAttribute("rowspan"), d = {
+function pt(t, e) {
+  var z;
+  const o = t.getAttribute("style"), i = t.getAttribute("href"), a = t.getAttribute("src"), s = t.getAttribute("alt"), n = t.getAttribute("title"), r = t.getAttribute("width"), l = t.getAttribute("height"), u = t.getAttribute("target"), O = t.getAttribute("colspan"), _ = t.getAttribute("rowspan"), d = {
     type: t.getAttribute("data-type"),
     checked: t.getAttribute("data-checked"),
     align: t.getAttribute("data-align"),
@@ -375,60 +394,65 @@ function rt(t, e) {
     color: t.getAttribute("data-color"),
     lang: t.getAttribute("data-lang"),
     mention: t.getAttribute("data-mention"),
-    placeholder: t.getAttribute("data-placeholder")
-  }, y = t.getAttribute("class"), G = t.getAttribute("aria-label");
-  if ([...t.attributes].forEach((c) => t.removeAttribute(c.name)), st.has(e)) {
-    const c = $(o, ["text-align"]);
+    placeholder: t.getAttribute("data-placeholder"),
+    decorative: t.getAttribute("data-decorative"),
+    layout: t.getAttribute("data-layout"),
+    lightbox: t.getAttribute("data-lightbox")
+  }, y = t.getAttribute("class"), at = t.getAttribute("aria-label");
+  if ([...t.attributes].forEach((c) => t.removeAttribute(c.name)), ht.has(e)) {
+    const c = N(o, ["text-align"]);
     c && t.setAttribute("style", c);
   }
   if (e === "a") {
-    const c = ct(i);
+    const c = bt(i);
     if (!c) return;
     t.setAttribute("href", c), u === "_blank" && (t.setAttribute("target", "_blank"), t.setAttribute("rel", "noopener noreferrer"));
   }
   if (e === "img") {
-    const c = ut(n);
+    const c = mt(a);
     if (!c) return;
-    t.setAttribute("src", c), t.setAttribute("alt", C(s, 300));
-    for (const [Z, E] of [["width", r], ["height", l]])
-      E && /^\d{1,4}(%|px)?$/.test(E) && t.setAttribute(Z, E);
-    const m = $(o, ["width"]);
-    m && t.setAttribute("style", m);
+    t.setAttribute("src", c), d.decorative === "true" ? (t.setAttribute("alt", ""), t.setAttribute("data-decorative", "true")) : t.setAttribute("alt", M(s, 300));
+    for (const [st, R] of [["width", r], ["height", l]])
+      R && /^\d{1,4}(%|px)?$/.test(R) && t.setAttribute(st, R);
+    const x = N(o, ["width"]);
+    x && t.setAttribute("style", x);
   }
   if (e === "iframe") {
-    const c = ht(n);
+    const c = gt(a);
     if (!c) return;
     t.setAttribute("src", c);
-    const m = C(a, 120);
-    m && t.setAttribute("title", m), t.setAttribute("loading", "lazy"), t.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"), t.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"), t.setAttribute("allowfullscreen", "allowfullscreen");
+    const x = M(n, 120);
+    x && t.setAttribute("title", x), t.setAttribute("loading", "lazy"), t.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"), t.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"), t.setAttribute("allowfullscreen", "allowfullscreen");
   }
   if (e === "mark" || e === "span") {
-    const m = $(o, e === "mark" ? ["background-color"] : ["color", "background-color"]);
-    m && t.setAttribute("style", m);
+    const x = N(o, e === "mark" ? ["background-color"] : ["color", "background-color"]);
+    x && t.setAttribute("style", x);
   }
-  if (e === "mark" && ["sand", "moss", "blush", "sky", "apricot"].includes(d.color) && t.setAttribute("data-color", d.color), e === "span" && y === "folio-mention" && d.mention && /^[\w-]{1,64}$/.test(d.mention) && (t.setAttribute("class", "folio-mention"), t.setAttribute("data-mention", d.mention), t.setAttribute("contenteditable", "false")), e === "ul" && d.type === "taskList" && t.setAttribute("data-type", "taskList"), e === "li" && ((D = t.parentElement) == null ? void 0 : D.dataset.type) === "taskList" && t.setAttribute("data-checked", d.checked === "true" ? "true" : "false"), e === "pre" && (t.setAttribute("class", "folio-code"), d.lang && /^[a-z0-9_+-]{1,20}$/i.test(d.lang) && t.setAttribute("data-lang", d.lang.toLowerCase())), e === "code" && y && /^language-[a-z0-9_+-]{1,20}$/.test(y) && t.setAttribute("class", y), e === "table" && t.setAttribute("class", "folio-table"), e === "figure" && y === "folio-figure" && (t.setAttribute("class", "folio-figure"), ["left", "center", "right"].includes(d.align) && t.setAttribute("data-align", d.align)), e === "figure" && y === "folio-embed" && (t.setAttribute("class", "folio-embed"), t.setAttribute("contenteditable", "false")), e === "figcaption") {
-    const c = C(d.placeholder, 80);
+  if (e === "mark" && ["sand", "moss", "blush", "sky", "apricot"].includes(d.color) && t.setAttribute("data-color", d.color), e === "span" && y === "folio-mention" && d.mention && /^[\w-]{1,64}$/.test(d.mention) && (t.setAttribute("class", "folio-mention"), t.setAttribute("data-mention", d.mention), t.setAttribute("contenteditable", "false")), e === "ul" && d.type === "taskList" && t.setAttribute("data-type", "taskList"), e === "li" && ((z = t.parentElement) == null ? void 0 : z.dataset.type) === "taskList" && t.setAttribute("data-checked", d.checked === "true" ? "true" : "false"), e === "pre" && (t.setAttribute("class", "folio-code"), d.lang && /^[a-z0-9_+-]{1,20}$/i.test(d.lang) && t.setAttribute("data-lang", d.lang.toLowerCase())), e === "code" && y && /^language-[a-z0-9_+-]{1,20}$/.test(y) && t.setAttribute("class", y), e === "table" && t.setAttribute("class", "folio-table"), e === "div" && (y || "").split(/\s+/).includes("gallery") && (t.setAttribute("class", "gallery"), t.setAttribute("data-layout", d.layout === "slider" ? "slider" : "grid"), d.lightbox === "true" && t.setAttribute("data-lightbox", "true"), [...t.childNodes].forEach((c) => {
+    c.nodeType === Node.ELEMENT_NODE && c.tagName === "FIGURE" && c.querySelector("img") || c.remove();
+  })), e === "figure" && y === "folio-figure" && (t.setAttribute("class", "folio-figure"), ["left", "center", "right"].includes(d.align) && t.setAttribute("data-align", d.align)), e === "figure" && y === "folio-embed" && (t.setAttribute("class", "folio-embed"), t.setAttribute("contenteditable", "false")), e === "figcaption") {
+    const c = M(d.placeholder, 80);
     c && t.setAttribute("data-placeholder", c);
   }
   if (e === "aside" && (t.setAttribute("class", "folio-callout"), t.setAttribute("data-tone", ["note", "tip", "warning"].includes(d.tone) ? d.tone : "note")), e === "button" && y === "folio-tick") {
     t.setAttribute("type", "button"), t.setAttribute("class", "folio-tick"), t.setAttribute("contenteditable", "false");
-    const c = C(G, 80);
+    const c = M(at, 80);
     c && t.setAttribute("aria-label", c);
   }
-  (e === "td" || e === "th") && (H && /^[1-9]\d?$/.test(H) && t.setAttribute("colspan", H), S && /^[1-9]\d?$/.test(S) && t.setAttribute("rowspan", S));
+  (e === "td" || e === "th") && (O && /^[1-9]\d?$/.test(O) && t.setAttribute("colspan", O), _ && /^[1-9]\d?$/.test(_) && t.setAttribute("rowspan", _));
 }
-function lt(t, e) {
-  return e === "a" && !t.hasAttribute("href") || (e === "img" || e === "iframe") && !t.hasAttribute("src") || e === "button" && t.getAttribute("class") !== "folio-tick";
+function ft(t, e) {
+  return e === "a" && !t.hasAttribute("href") || (e === "img" || e === "iframe") && !t.hasAttribute("src") || e === "div" && t.getAttribute("class") === "gallery" && !t.querySelector("img") || e === "button" && t.getAttribute("class") !== "folio-tick";
 }
-function ct(t) {
+function bt(t) {
   const e = (t || "").trim();
   return !e || /[\u0000-\u001f]/.test(e) || /^(javascript|data|vbscript):/i.test(e) ? null : /^(#|\/|\.\.\/|\.\/|\?)/.test(e) || /^https?:\/\//i.test(e) || /^mailto:/i.test(e) ? e : null;
 }
-function ut(t) {
+function mt(t) {
   const e = (t || "").trim();
   return !e || /[\u0000-\u001f]/.test(e) ? null : /^https?:\/\//i.test(e) || e.startsWith("/") ? e : e.length <= 25e5 && /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i.test(e) ? e.replace(/\s+/g, "") : null;
 }
-function ht(t) {
+function gt(t) {
   try {
     const e = new URL(t);
     if (e.protocol !== "https:") return null;
@@ -442,7 +466,7 @@ function ht(t) {
     return null;
   }
 }
-function dt(t) {
+function yt(t) {
   try {
     const e = new URL((t || "").trim()), o = e.hostname.replace(/^www\./, "");
     if (o === "youtu.be") {
@@ -454,7 +478,7 @@ function dt(t) {
       return i && /^[\w-]{6,}$/.test(i) ? `https://www.youtube-nocookie.com/embed/${i}` : null;
     }
     if (o === "vimeo.com" || o === "player.vimeo.com") {
-      const i = e.pathname.split("/").filter((n) => /^\d+$/.test(n)).pop();
+      const i = e.pathname.split("/").filter((a) => /^\d+$/.test(a)).pop();
       return i ? `https://player.vimeo.com/video/${i}` : null;
     }
   } catch {
@@ -462,51 +486,51 @@ function dt(t) {
   }
   return null;
 }
-function $(t, e) {
+function N(t, e) {
   if (!t) return null;
   const o = [];
   for (const i of t.split(";")) {
-    const n = i.indexOf(":");
-    if (n === -1) continue;
-    const s = i.slice(0, n).trim().toLowerCase(), a = i.slice(n + 1).trim();
-    e.includes(s) && (/url\s*\(|expression|javascript|@import/i.test(a) || (s === "color" || s === "background-color") && !P(a) || s === "text-align" && !["left", "center", "right", "justify", "start", "end"].includes(a.toLowerCase()) || s === "width" && !/^\d{1,4}(\.\d+)?(px|%|rem|em)$/.test(a) || o.push(`${s}: ${a}`));
+    const a = i.indexOf(":");
+    if (a === -1) continue;
+    const s = i.slice(0, a).trim().toLowerCase(), n = i.slice(a + 1).trim();
+    e.includes(s) && (/url\s*\(|expression|javascript|@import/i.test(n) || (s === "color" || s === "background-color") && !K(n) || s === "text-align" && !["left", "center", "right", "justify", "start", "end"].includes(n.toLowerCase()) || s === "width" && !/^\d{1,4}(\.\d+)?(px|%|rem|em)$/.test(n) || o.push(`${s}: ${n}`));
   }
   return o.length ? o.join("; ") : null;
 }
-function P(t) {
+function K(t) {
   const e = (t || "").trim().toLowerCase();
   return /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(e) || /^rgba?\(\s*(?:\d{1,3}\s*,\s*){2}\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/.test(e) ? !0 : ["black", "white", "inherit", "currentcolor", "transparent"].includes(e);
 }
-function C(t, e) {
+function M(t, e) {
   return [...(t || "").replace(/\s+/g, " ").trim()].slice(0, e).join("");
 }
-function O(t, e) {
+function D(t, e) {
   const o = t.ownerDocument.createElement(e);
   for ([...t.attributes].forEach((i) => o.setAttribute(i.name, i.value)); t.firstChild; ) o.appendChild(t.firstChild);
   return t.replaceWith(o), o;
 }
-function q(t) {
+function I(t) {
   const e = t.parentNode;
   if (e) {
     for (; t.firstChild; ) e.insertBefore(t.firstChild, t);
     t.remove();
   }
 }
-const pt = /* @__PURE__ */ new Set(["h1", "h2", "h3", "h4", "p"]);
-function W(t) {
+const xt = /* @__PURE__ */ new Set(["h1", "h2", "h3", "h4", "p"]);
+function G(t) {
   try {
     document.execCommand("defaultParagraphSeparator", !1, "p"), document.execCommand("styleWithCSS", !1, !0);
   } catch {
   }
 }
-function w(t) {
+function T(t) {
   t.querySelector("p,h1,h2,h3,h4,ul,ol,blockquote,pre,figure,table,hr,aside") || (t.innerHTML = "<p><br></p>");
 }
-function ft(t) {
+function kt(t) {
   return t.textContent.replace(/\u00a0/g, "").trim() === "" && !t.querySelector("img,iframe,hr,table,pre");
 }
-function g(t, e, o) {
-  switch (W(), e) {
+function k(t, e, o) {
+  switch (G(), e) {
     case "bold":
     case "italic":
     case "underline":
@@ -520,17 +544,17 @@ function g(t, e, o) {
       document.execCommand("subscript", !1, !1), document.execCommand("superscript");
       break;
     case "code":
-      $t();
+      It();
       break;
     case "h1":
     case "h2":
     case "h3":
     case "h4":
     case "p":
-      B(Nt(t) === e ? "p" : e);
+      W(Ft(t) === e ? "p" : e);
       break;
     case "quote":
-      Ht(t);
+      Rt(t);
       break;
     case "ul":
       document.execCommand("insertUnorderedList");
@@ -539,22 +563,22 @@ function g(t, e, o) {
       document.execCommand("insertOrderedList");
       break;
     case "task":
-      k(t, It());
+      g(t, Wt());
       break;
     case "callout":
-      k(t, Bt(o || "note"));
+      g(t, zt(o || "note"));
       break;
     case "codeBlock":
-      Rt(t);
+      Vt(t);
       break;
     case "hr":
-      k(t, "<hr>");
+      g(t, "<hr>");
       break;
     case "table":
-      k(t, Dt());
+      g(t, Qt());
       break;
     case "align":
-      Ot(t, o);
+      Bt(t, o);
       break;
     case "indent":
       document.execCommand("indent");
@@ -563,72 +587,73 @@ function g(t, e, o) {
       document.execCommand("outdent");
       break;
     case "clear":
-      St(t);
+      Nt(t);
       break;
     case "color":
       o && (document.execCommand("styleWithCSS", !1, !0), document.execCommand("foreColor", !1, o));
       break;
     case "highlight":
-      Et(o);
+      Dt(o);
       break;
     case "tone":
-      qt(t, o);
+      Ut(t, o);
       break;
     case "lang":
-      _t(t, o);
+      Pt(t, o);
       break;
     case "unlink":
       document.execCommand("unlink");
       break;
   }
-  z(t);
+  Y(t);
 }
-function z(t) {
+function Y(t) {
   t.querySelectorAll(":scope > div").forEach((e) => {
+    if (e.classList.contains("gallery")) return;
     const o = document.createElement("p");
     o.innerHTML = e.innerHTML || "<br>", e.replaceWith(o);
   }), t.querySelectorAll("img").forEach((e) => {
     e.draggable = !1;
-  }), w(t);
+  }), T(t);
 }
-function bt(t, e) {
-  const o = h();
+function vt(t, e) {
+  const o = p();
   if (!o || !t.contains(o)) return !1;
   const i = o.closest("pre");
   if (i && t.contains(i))
-    return e.preventDefault(), j(`
+    return e.preventDefault(), X(`
 `), !0;
-  const n = f(o, "p,h1,h2,h3,h4");
-  if (n && n.tagName === "P" && /^```[\w+-]*$/.test(n.textContent.trim())) {
+  const a = b(o, "p,h1,h2,h3,h4");
+  if (a && a.tagName === "P" && /^```[\w+-]*$/.test(a.textContent.trim())) {
     e.preventDefault();
-    const l = n.textContent.trim().slice(3) || "text", u = I(`<pre class="folio-code" data-lang="${v(l)}"><code><br></code></pre>`);
-    return n.replaceWith(u), p(u.querySelector("code")), !0;
+    const l = a.textContent.trim().slice(3) || "text", u = F(`<pre class="folio-code" data-lang="${A(l)}"><code><br></code></pre>`);
+    return a.replaceWith(u), f(u.querySelector("code")), !0;
   }
-  const s = o.closest("li"), a = s == null ? void 0 : s.parentElement;
-  if ((a == null ? void 0 : a.dataset.type) === "taskList") {
+  const s = o.closest("li"), n = s == null ? void 0 : s.parentElement;
+  if ((n == null ? void 0 : n.dataset.type) === "taskList") {
     if (e.preventDefault(), s.textContent.trim() === "") {
       const u = document.createElement("p");
-      return u.innerHTML = "<br>", a.after(u), s.remove(), a.children.length || a.remove(), p(u), !0;
+      return u.innerHTML = "<br>", n.after(u), s.remove(), n.children.length || n.remove(), f(u), !0;
     }
-    const l = I(Q());
-    return s.after(l), p(l.querySelector("p")), !0;
+    const l = F(Z());
+    return s.after(l), f(l.querySelector("p")), !0;
   }
   const r = o.closest("blockquote, aside.folio-callout");
-  if (r && n && r.contains(n) && n.textContent.trim() === "" && !e.shiftKey) {
+  if (r && a && r.contains(a) && a.textContent.trim() === "" && !e.shiftKey) {
     e.preventDefault();
     const l = document.createElement("p");
-    return l.innerHTML = "<br>", r.after(l), n.remove(), r.textContent.trim() || r.remove(), p(l), !0;
+    return l.innerHTML = "<br>", r.after(l), a.remove(), r.textContent.trim() || r.remove(), f(l), !0;
   }
   return !1;
 }
-function mt(t, e) {
-  const o = h();
-  return !o || !t.contains(o) ? !1 : o.closest("pre") ? (e.preventDefault(), j("  "), !0) : o.closest("li") ? (e.preventDefault(), document.execCommand(e.shiftKey ? "outdent" : "indent"), !0) : !1;
+function wt(t, e) {
+  const o = p();
+  return !o || !t.contains(o) ? !1 : o.closest("pre") ? (e.preventDefault(), X("  "), !0) : o.closest("li") ? (e.preventDefault(), document.execCommand(e.shiftKey ? "outdent" : "indent"), !0) : !1;
 }
-function gt(t, e) {
-  const o = f(h(), "p");
+function Ct(t, e) {
+  const o = b(p(), "p");
   if (!o || !t.contains(o) || o.closest("pre")) return !1;
-  const i = o.textContent.replace(/\u00a0/g, " "), n = [
+  const i = o.textContent.replace(/\u00a0/g, " "), a = [
     [/^####\s$/, "h4"],
     [/^###\s$/, "h3"],
     [/^##\s$/, "h2"],
@@ -638,22 +663,22 @@ function gt(t, e) {
     [/^1\.\s$/, "ol"],
     [/^\[\s?\]\s$/, "task"]
   ];
-  for (const [s, a] of n)
+  for (const [s, n] of a)
     if (s.test(i))
-      return o.innerHTML = "<br>", p(o), g(t, a), !0;
-  return !e || o.childNodes.length !== 1 || o.firstChild.nodeType !== Node.TEXT_NODE ? !1 : / -- $/.test(i) ? (o.textContent = i.replace(/ -- $/, " — "), p(o, !0), !0) : /\.\.\. $/.test(i) ? (o.textContent = i.replace(/\.\.\. $/, "… "), p(o, !0), !0) : !1;
+      return o.innerHTML = "<br>", f(o), k(t, n), !0;
+  return !e || o.childNodes.length !== 1 || o.firstChild.nodeType !== Node.TEXT_NODE ? !1 : / -- $/.test(i) ? (o.textContent = i.replace(/ -- $/, " — "), f(o, !0), !0) : /\.\.\. $/.test(i) ? (o.textContent = i.replace(/\.\.\. $/, "… "), f(o, !0), !0) : !1;
 }
-function k(t, e) {
-  var n, s;
-  const o = I(e), i = M(t);
-  if (i ? i.tagName === "P" && Ut(i) ? i.replaceWith(o) : i.after(o) : t.append(o), (n = o.matches) != null && n.call(o, "hr") || (s = o.classList) != null && s.contains("folio-embed")) {
-    const a = document.createElement("p");
-    return a.innerHTML = "<br>", o.after(a), p(a), o;
+function g(t, e) {
+  var a, s;
+  const o = F(e), i = L(t);
+  if (i ? i.tagName === "P" && jt(i) ? i.replaceWith(o) : i.after(o) : t.append(o), (a = o.matches) != null && a.call(o, "hr") || (s = o.classList) != null && s.contains("folio-embed")) {
+    const n = document.createElement("p");
+    return n.innerHTML = "<br>", o.after(n), f(n), o;
   }
-  return p(o.querySelector("p, code, figcaption, td") || o), o;
+  return f(o.querySelector("p, code, figcaption, td") || o), o;
 }
-function kt(t, e) {
-  const o = f(h(), "a");
+function Tt(t, e) {
+  const o = b(p(), "a");
   if (o) {
     o.setAttribute("href", t), e ? (o.target = "_blank", o.rel = "noopener noreferrer") : (o.removeAttribute("target"), o.removeAttribute("rel"));
     return;
@@ -663,77 +688,81 @@ function kt(t, e) {
     document.execCommand(
       "insertHTML",
       !1,
-      `<a href="${v(t)}"${e ? ' target="_blank" rel="noopener noreferrer"' : ""}>${L(t)}</a>`
+      `<a href="${A(t)}"${e ? ' target="_blank" rel="noopener noreferrer"' : ""}>${q(t)}</a>`
     );
     return;
   }
   document.execCommand("createLink", !1, t);
-  const n = f(h(), "a");
-  n && e && (n.target = "_blank", n.rel = "noopener noreferrer");
+  const a = b(p(), "a");
+  a && e && (a.target = "_blank", a.rel = "noopener noreferrer");
 }
-function V({ src: t, alt: e = "", width: o = "" }) {
-  const i = String(o).replace("%", ""), n = /^\d{1,4}$/.test(i) ? ` style="width: ${i}%"` : "";
-  return `<figure class="folio-figure" data-align="center"><img src="${v(t)}" alt="${v(e)}"${n}><figcaption data-placeholder="Légende"></figcaption></figure>`;
+function B({ src: t, alt: e = "", width: o = "", align: i = "center", decorative: a = !1 }) {
+  const s = String(o).replace("%", ""), n = /^\d{1,4}$/.test(s) ? ` style="width: ${s}%"` : "", r = ["left", "center", "right"].includes(i) ? i : "center", l = a ? ' data-decorative="true"' : "", u = a ? "" : e;
+  return `<figure class="folio-figure" data-align="${r}"><img src="${A(t)}" alt="${A(u)}"${l}${n}><figcaption data-placeholder="Légende"></figcaption></figure>`;
 }
-function yt(t) {
-  return `<figure class="folio-embed" contenteditable="false"><iframe src="${v(t)}" title="Vidéo" loading="lazy" allowfullscreen></iframe></figure>`;
+function At(t, { layout: e = "grid", lightbox: o = !1 } = {}) {
+  return `<div class="gallery" data-layout="${e === "slider" ? "slider" : "grid"}"${o ? ' data-lightbox="true"' : ""}>${t}</div>`;
 }
-function xt(t) {
+function Mt(t) {
+  return `<figure class="folio-embed" contenteditable="false"><iframe src="${A(t)}" title="Vidéo" loading="lazy" allowfullscreen></iframe></figure>`;
+}
+function Lt(t) {
+  var a;
   const e = t.querySelector("figure.is-selected");
   if (!e) return !1;
-  const o = document.createElement("p");
-  return o.innerHTML = "<br>", e.replaceWith(o), p(o), !0;
+  const o = (a = e.parentElement) != null && a.classList.contains("gallery") ? e.parentElement : null, i = document.createElement("p");
+  return i.innerHTML = "<br>", o ? (e.remove(), o.querySelector("figure") || (o.replaceWith(i), f(i)), !0) : (e.replaceWith(i), f(i), !0);
 }
-function wt(t, e) {
-  const o = f(h(), "td, th"), i = o == null ? void 0 : o.parentElement, n = o == null ? void 0 : o.closest("table");
-  if (!(!o || !n || !t.contains(n))) {
+function Ht(t, e) {
+  const o = b(p(), "td, th"), i = o == null ? void 0 : o.parentElement, a = o == null ? void 0 : o.closest("table");
+  if (!(!o || !a || !t.contains(a))) {
     if (e === "rowAfter" || e === "rowBefore") {
       const s = i.cloneNode(!0);
-      s.querySelectorAll("td, th").forEach((a) => {
-        a.innerHTML = "<p><br></p>";
-      }), i[e === "rowAfter" ? "after" : "before"](s), p(s.querySelector("p"));
+      s.querySelectorAll("td, th").forEach((n) => {
+        n.innerHTML = "<p><br></p>";
+      }), i[e === "rowAfter" ? "after" : "before"](s), f(s.querySelector("p"));
     }
     if (e === "colAfter" || e === "colBefore") {
       const s = [...i.children].indexOf(o);
-      n.querySelectorAll("tr").forEach((a) => {
-        const r = a.children[s];
+      a.querySelectorAll("tr").forEach((n) => {
+        const r = n.children[s];
         if (!r) return;
         const l = document.createElement(r.tagName.toLowerCase());
         l.innerHTML = "<p><br></p>", r[e === "colAfter" ? "after" : "before"](l);
       });
     }
-    if (e === "delRow" && (n.rows.length === 1 ? n.remove() : i.remove()), e === "delCol") {
+    if (e === "delRow" && (a.rows.length === 1 ? a.remove() : i.remove()), e === "delCol") {
       const s = [...i.children].indexOf(o);
-      i.children.length === 1 ? n.remove() : n.querySelectorAll("tr").forEach((a) => {
+      i.children.length === 1 ? a.remove() : a.querySelectorAll("tr").forEach((n) => {
         var r;
-        return (r = a.children[s]) == null ? void 0 : r.remove();
+        return (r = n.children[s]) == null ? void 0 : r.remove();
       });
     }
-    if (e === "delTable" && n.remove(), e === "header") {
-      const s = n.rows[0], a = s.cells[0].tagName !== "TH";
+    if (e === "delTable" && a.remove(), e === "header") {
+      const s = a.rows[0], n = s.cells[0].tagName !== "TH";
       [...s.cells].forEach((r) => {
-        const l = document.createElement(a ? "th" : "td");
+        const l = document.createElement(n ? "th" : "td");
         l.innerHTML = r.innerHTML, r.replaceWith(l);
       });
     }
-    w(t);
+    T(t);
   }
 }
-function vt(t) {
+function St(t) {
   const e = window.getSelection();
   if (!(e != null && e.rangeCount) || !e.isCollapsed) return !1;
   const o = e.anchorNode;
   if (!o || o.nodeType !== Node.TEXT_NODE) return !1;
   const i = e.anchorOffset, s = o.data.slice(0, i).match(/(^|\s)@([^\s@]*)$/);
   if (!s) return !1;
-  const a = i - s[2].length - 1;
-  o.data = o.data.slice(0, a) + o.data.slice(i);
+  const n = i - s[2].length - 1;
+  o.data = o.data.slice(0, n) + o.data.slice(i);
   const r = document.createElement("span");
   r.className = "folio-mention", r.dataset.mention = t.id, r.contentEditable = "false", r.textContent = `@${t.label}`;
   const l = document.createTextNode(" "), u = document.createRange();
-  return u.setStart(o, a), u.collapse(!0), u.insertNode(r), r.after(l), u.setStartAfter(l), u.collapse(!0), e.removeAllRanges(), e.addRange(u), !0;
+  return u.setStart(o, n), u.collapse(!0), u.insertNode(r), r.after(l), u.setStartAfter(l), u.collapse(!0), e.removeAllRanges(), e.addRange(u), !0;
 }
-function Ct() {
+function Et() {
   const t = window.getSelection();
   if (!(t != null && t.rangeCount) || !t.isCollapsed) return null;
   const e = t.anchorNode;
@@ -741,13 +770,13 @@ function Ct() {
   const o = e.data.slice(0, t.anchorOffset).match(/(^|\s)@([^\s@]*)$/);
   return o ? o[2].toLowerCase() : null;
 }
-function M(t) {
-  let e = h();
+function L(t) {
+  let e = p();
   if (!e || !t.contains(e)) return t.lastElementChild;
   for (; e.parentElement && e.parentElement !== t; ) e = e.parentElement;
   return e;
 }
-function _() {
+function U() {
   const t = window.getSelection();
   if (!(t != null && t.rangeCount)) return null;
   const e = t.getRangeAt(0), o = e.getClientRects();
@@ -755,13 +784,13 @@ function _() {
   const i = e.startContainer.nodeType === 1 ? e.startContainer : e.startContainer.parentElement;
   return (i == null ? void 0 : i.getBoundingClientRect()) || null;
 }
-function Mt(t) {
+function $t(t) {
   const e = window.getSelection();
   if (!(e != null && e.rangeCount)) return null;
   const o = e.getRangeAt(0);
   return t.contains(o.startContainer) ? o.cloneRange() : null;
 }
-function Tt(t) {
+function qt(t) {
   if (!t) return;
   const e = window.getSelection();
   e.removeAllRanges();
@@ -770,14 +799,14 @@ function Tt(t) {
   } catch {
   }
 }
-function p(t, e = !1) {
+function f(t, e = !1) {
   if (!t) return;
   const o = window.getSelection(), i = document.createRange();
   i.selectNodeContents(t), i.collapse(!e), o.removeAllRanges(), o.addRange(i);
 }
-function At(t) {
+function Ot(t) {
   var l, u;
-  const e = h();
+  const e = p();
   if (!e || !t.contains(e)) return { inside: !1 };
   const o = window.getSelection();
   let i = {};
@@ -793,15 +822,15 @@ function At(t) {
   } catch {
     i = {};
   }
-  const n = f(e, "h1,h2,h3,h4,p,li,pre,blockquote"), s = (n == null ? void 0 : n.tagName.toLowerCase()) || "p", a = !!e.closest('ul[data-type="taskList"]'), r = e.closest('[style*="text-align"]');
+  const a = b(e, "h1,h2,h3,h4,p,li,pre,blockquote"), s = (a == null ? void 0 : a.tagName.toLowerCase()) || "p", n = !!e.closest('ul[data-type="taskList"]'), r = e.closest('[style*="text-align"]');
   return {
     inside: !0,
     collapsed: o.isCollapsed,
     text: o.toString(),
-    blockType: a ? "task" : pt.has(s) ? s : "p",
+    blockType: n ? "task" : xt.has(s) ? s : "p",
     ...i,
-    ul: a ? !1 : !!i.ul,
-    task: a,
+    ul: n ? !1 : !!i.ul,
+    task: n,
     quote: !!e.closest("blockquote"),
     code: !!e.closest("pre"),
     inlineCode: !!e.closest("code") && !e.closest("pre"),
@@ -814,94 +843,94 @@ function At(t) {
     align: (r == null ? void 0 : r.style.textAlign) || "left"
   };
 }
-function Lt(t) {
-  return dt(t);
+function _t(t) {
+  return yt(t);
 }
-function Ht(t) {
-  const e = f(h(), "blockquote");
+function Rt(t) {
+  const e = b(p(), "blockquote");
   if (e && t.contains(e)) {
-    A(e);
+    $(e);
     return;
   }
-  B("blockquote");
+  W("blockquote");
 }
-function St(t) {
+function Nt(t) {
   document.execCommand("removeFormat"), document.execCommand("unlink");
-  const e = f(h(), "h1,h2,h3,h4");
-  e && t.contains(e) && B("p");
-  const o = f(h(), "mark");
-  o && t.contains(o) && A(o);
+  const e = b(p(), "h1,h2,h3,h4");
+  e && t.contains(e) && W("p");
+  const o = b(p(), "mark");
+  o && t.contains(o) && $(o);
 }
-function Et(t) {
+function Dt(t) {
   if (!t) return;
-  const e = f(h(), "mark");
+  const e = b(p(), "mark");
   if (e && e.dataset.color === t.name) {
-    A(e);
+    $(e);
     return;
   }
   if (e) {
     e.dataset.color = t.name, e.setAttribute("style", `background-color: ${t.color}`);
     return;
   }
-  K("mark", (o) => {
+  J("mark", (o) => {
     o.dataset.color = t.name, o.setAttribute("style", `background-color: ${t.color}`);
   });
 }
-function $t() {
-  const t = f(h(), "code");
+function It() {
+  const t = b(p(), "code");
   if (t && !t.closest("pre")) {
-    A(t);
+    $(t);
     return;
   }
-  K("code");
+  J("code");
 }
-function Ot(t, e) {
-  const o = f(h(), "p,h1,h2,h3,h4,li,blockquote,td,th");
+function Bt(t, e) {
+  const o = b(p(), "p,h1,h2,h3,h4,li,blockquote,td,th");
   !o || !t.contains(o) || (!e || e === "left" ? o.style.removeProperty("text-align") : o.style.textAlign = e);
 }
-function qt(t, e) {
-  const o = f(h(), "aside.folio-callout");
+function Ut(t, e) {
+  const o = b(p(), "aside.folio-callout");
   o && t.contains(o) && (o.dataset.tone = e);
 }
-function _t(t, e) {
-  const o = f(h(), "pre");
+function Pt(t, e) {
+  const o = b(p(), "pre");
   o && t.contains(o) && (o.dataset.lang = e);
 }
-function Rt(t) {
+function Vt(t) {
   var o;
   const e = ((o = window.getSelection()) == null ? void 0 : o.toString()) || "";
-  k(t, `<pre class="folio-code" data-lang="text"><code>${e ? L(e) : "<br>"}</code></pre>`);
+  g(t, `<pre class="folio-code" data-lang="text"><code>${e ? q(e) : "<br>"}</code></pre>`);
 }
-function B(t) {
+function W(t) {
   const e = t.toUpperCase();
   document.execCommand("formatBlock", !1, e) || document.execCommand("formatBlock", !1, `<${t}>`);
 }
-function Nt(t) {
-  const e = f(h(), "h1,h2,h3,h4,p");
+function Ft(t) {
+  const e = b(p(), "h1,h2,h3,h4,p");
   return !e || !t.contains(e) ? "p" : e.tagName.toLowerCase();
 }
-function K(t, e) {
+function J(t, e) {
   const o = window.getSelection();
   if (!(o != null && o.rangeCount) || o.isCollapsed) return;
-  const i = o.getRangeAt(0), n = document.createElement(t);
-  e == null || e(n);
+  const i = o.getRangeAt(0), a = document.createElement(t);
+  e == null || e(a);
   try {
-    i.surroundContents(n);
+    i.surroundContents(a);
   } catch {
-    n.appendChild(i.extractContents()), i.insertNode(n);
+    a.appendChild(i.extractContents()), i.insertNode(a);
   }
   o.removeAllRanges();
   const s = document.createRange();
-  s.selectNodeContents(n), o.addRange(s);
+  s.selectNodeContents(a), o.addRange(s);
 }
-function A(t) {
+function $(t) {
   const e = t.parentNode;
   if (e) {
     for (; t.firstChild; ) e.insertBefore(t.firstChild, t);
     t.remove();
   }
 }
-function j(t) {
+function X(t) {
   const e = window.getSelection();
   if (!(e != null && e.rangeCount)) return;
   const o = e.getRangeAt(0);
@@ -909,53 +938,53 @@ function j(t) {
   const i = document.createTextNode(t);
   o.insertNode(i), o.setStartAfter(i), o.collapse(!0), e.removeAllRanges(), e.addRange(o);
 }
-function It() {
-  return `<ul data-type="taskList">${Q()}</ul>`;
+function Wt() {
+  return `<ul data-type="taskList">${Z()}</ul>`;
 }
-function Q() {
+function Z() {
   return '<li data-checked="false"><button type="button" class="folio-tick" contenteditable="false" aria-label="Cocher"></button><div><p><br></p></div></li>';
 }
-function Bt(t) {
+function zt(t) {
   return `<aside class="folio-callout" data-tone="${["note", "tip", "warning"].includes(t) ? t : "note"}"><p><br></p></aside>`;
 }
-function Dt() {
+function Qt() {
   return `<table class="folio-table"><tbody>${`<tr>${"<td><p><br></p></td>".repeat(3)}</tr>`.repeat(3)}</tbody></table>`;
 }
-function I(t) {
+function F(t) {
   const e = document.createElement("template");
   return e.innerHTML = t.trim(), e.content.firstElementChild;
 }
-function f(t, e) {
+function b(t, e) {
   const o = (t == null ? void 0 : t.nodeType) === 1 ? t : t == null ? void 0 : t.parentElement;
   return (o == null ? void 0 : o.closest(e)) || null;
 }
-function h() {
+function p() {
   var t;
   return ((t = window.getSelection()) == null ? void 0 : t.anchorNode) || null;
 }
-function Ut(t) {
+function jt(t) {
   return t.textContent.replace(/\u00a0/g, "").trim() === "" && !t.querySelector("img,iframe,table,hr");
 }
-function L(t) {
+function q(t) {
   return String(t).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
-function v(t) {
-  return L(t).replaceAll('"', "&quot;");
+function A(t) {
+  return q(t).replaceAll('"', "&quot;");
 }
-const R = /* @__PURE__ */ new WeakMap(), Vt = [
+const P = /* @__PURE__ */ new WeakMap(), Kt = [
   { name: "Encre", color: "#1f1a17" },
   { name: "Pierre", color: "#6b625b" },
   { name: "Cuivre", color: "#b85c38" },
   { name: "Lie-de-vin", color: "#8d3d55" },
   { name: "Forêt", color: "#2f6b4f" },
   { name: "Mer", color: "#2a5f78" }
-], Ft = [
+], Gt = [
   { name: "sand", color: "#f3e2b8" },
   { name: "moss", color: "#d7ead8" },
   { name: "blush", color: "#f4d4d8" },
   { name: "sky", color: "#d5e4f5" },
   { name: "apricot", color: "#f8d7bf" }
-], Pt = ["text", "html", "css", "javascript", "php", "twig", "json", "sql", "bash", "markdown"], Wt = [
+], Yt = ["text", "html", "css", "javascript", "php", "twig", "json", "sql", "bash", "markdown"], Jt = [
   { id: "p", feature: "slash", icon: "type", title: "slashText", hint: "slashTextHint", keys: "texte paragraph p" },
   { id: "h1", feature: "headings", icon: "type", title: "slashH1", hint: "slashH1Hint", keys: "titre h1 heading title" },
   { id: "h2", feature: "headings", icon: "type", title: "slashH2", hint: "slashH2Hint", keys: "sous-titre h2" },
@@ -970,20 +999,20 @@ const R = /* @__PURE__ */ new WeakMap(), Vt = [
   { id: "table", feature: "table", icon: "table", title: "slashTable", hint: "slashTableHint", keys: "tableau table" },
   { id: "image", feature: "image", icon: "image", title: "slashImage", hint: "slashImageHint", keys: "image photo" },
   { id: "video", feature: "video", icon: "video", title: "slashVideo", hint: "slashVideoHint", keys: "video youtube vimeo" }
-], zt = ["bold", "italic", "underline", "link", "ul", "ol", "undo", "clear"], Kt = ["bold", "italic", "underline", "strike", "code", "clear", "link", "headings", "ul", "ol", "task", "quote", "align", "image", "hr", "undo", "source", "fullscreen", "shortcuts", "slash"];
-function b(t) {
+], Xt = ["bold", "italic", "underline", "link", "ul", "ol", "undo", "clear"], Zt = ["bold", "italic", "underline", "strike", "code", "clear", "link", "headings", "ul", "ol", "task", "quote", "align", "image", "hr", "undo", "source", "fullscreen", "shortcuts", "slash"];
+function h(t) {
   const e = t.$root || t;
-  return R.has(e) || R.set(e, {}), R.get(e);
+  return P.has(e) || P.set(e, {}), P.get(e);
 }
-function N(t, e, o, i) {
+function V(t, e, o, i) {
   return {
     x: Math.min(Math.max(8, t), window.innerWidth - o - 8),
     y: Math.min(Math.max(8, e), window.innerHeight - i - 8)
   };
 }
-function jt() {
+function te() {
   return {
-    icon: et,
+    icon: rt,
     config: {},
     features: ["*"],
     active: {},
@@ -1010,17 +1039,17 @@ function jt() {
     mention: { open: !1, query: "", x: 0, y: 0, index: 0 },
     pop: { name: null, x: 0, y: 0 },
     link: { href: "", blank: !1, existing: !1 },
-    image: { src: "", alt: "", width: "100", align: "center", name: "", existing: !1 },
+    image: { src: "", alt: "", width: "100", align: "center", name: "", existing: !1, decorative: !1, gallery: !1, layout: "grid", lightbox: !1, batchIndex: 0, batchTotal: 0 },
     video: { url: "" },
     handle: { show: !1, y: 0 },
-    textColors: Vt,
-    highlights: Ft,
-    langs: Pt,
+    textColors: Kt,
+    highlights: Gt,
+    langs: Yt,
     init() {
       var e;
-      this.config = JSON.parse(this.$root.dataset.config || "{}"), this.features = Qt(this.config), this.dark = this.config.theme === "dark" || this.config.theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches, this.canvas = this.$refs.canvas, this.input = this.$root.querySelector("textarea.folio-sync");
+      this.config = JSON.parse(this.$root.dataset.config || "{}"), this.features = ee(this.config), this.dark = this.config.theme === "dark" || this.config.theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches, this.canvas = this.$refs.canvas, this.input = this.$root.querySelector("textarea.folio-sync");
       const t = ((e = this.input) == null ? void 0 : e.value) || "";
-      t.trim() && (this.canvas.innerHTML = x(t)), this.config.readonly && this.canvas.setAttribute("contenteditable", "false"), w(this.canvas), this.history = [this.canvas.innerHTML], this._booted = !0, this.sync(), this.$root.folio = {
+      t.trim() && (this.canvas.innerHTML = w(t)), this.config.readonly && this.canvas.setAttribute("contenteditable", "false"), T(this.canvas), this.history = [this.canvas.innerHTML], this._booted = !0, this.sync(), this.$root.folio = {
         getHTML: () => this.input.value,
         setHTML: (o) => this.setHTML(o),
         focus: () => this.canvas.focus()
@@ -1035,7 +1064,7 @@ function jt() {
       document.removeEventListener("click", this._docClick), (t = this._mq) == null || t.removeEventListener("change", this._onScheme), document.documentElement.classList.remove("folio-lock"), clearTimeout(this._timer), clearTimeout(this._errorTimer);
     },
     t(t) {
-      return ot(this.config.locale || "fr", t);
+      return lt(this.config.locale || "fr", t);
     },
     featureOn(t) {
       return this.features.includes("*") || this.features.includes(t);
@@ -1054,7 +1083,7 @@ function jt() {
     },
     get slashItems() {
       const t = this.slash.query;
-      return Wt.filter((e) => this.featureOn(e.feature) ? t ? `${this.t(e.title)} ${this.t(e.hint)} ${e.keys}`.toLowerCase().includes(t) : !0 : !1);
+      return Jt.filter((e) => this.featureOn(e.feature) ? t ? `${this.t(e.title)} ${this.t(e.hint)} ${e.keys}`.toLowerCase().includes(t) : !0 : !1);
     },
     get mentionItems() {
       const t = this.mention.query;
@@ -1092,7 +1121,7 @@ function jt() {
       }));
     },
     prepareCanvas() {
-      W(this.canvas);
+      G(this.canvas);
     },
     keepSelection(t) {
       t.target.closest("input, textarea, select, option, label") || t.preventDefault();
@@ -1114,7 +1143,7 @@ function jt() {
         if (t === "image") return this.openImage(this.canvas.querySelector("figure.folio-figure.is-selected"));
         if (t === "video") return this.openVideo();
         if (t === "color" || t === "highlight") return this.openPop(t);
-        this.source || (this._applying = !0, this.commitHistory(), this.restoreSelection(), this.canvas.focus(), g(this.canvas, t, e), this._applying = !1, this.afterCommand());
+        this.source || (this._applying = !0, this.commitHistory(), this.restoreSelection(), this.canvas.focus(), k(this.canvas, t, e), this._applying = !1, this.afterCommand());
       }
     },
     onKeydown(t) {
@@ -1139,11 +1168,11 @@ function jt() {
         t.preventDefault(), this.deleteFigure();
         return;
       }
-      if (t.key === "Enter" && !t.shiftKey && bt(this.canvas, t)) {
+      if (t.key === "Enter" && !t.shiftKey && vt(this.canvas, t)) {
         this.afterCommand();
         return;
       }
-      if (t.key === "Tab" && mt(this.canvas, t)) {
+      if (t.key === "Tab" && wt(this.canvas, t)) {
         this.afterCommand();
         return;
       }
@@ -1175,7 +1204,7 @@ function jt() {
       t.preventDefault(), this.run(e);
     },
     onKeyup(t) {
-      t.key !== " " || this.config.readonly || this.source || gt(this.canvas, this.config.typography !== !1) && this.afterCommand();
+      t.key !== " " || this.config.readonly || this.source || Ct(this.canvas, this.config.typography !== !1) && this.afterCommand();
     },
     onInput() {
       this._applying || this.composing || this.config.readonly || (this.touchSlash(), this.touchMention(), clearTimeout(this._timer), this._timer = setTimeout(() => this.commitHistory(), 350), this.sync());
@@ -1186,21 +1215,23 @@ function jt() {
       if (!e) return;
       const o = [...e.files].filter((s) => s.type.startsWith("image/"));
       if (o.length) {
-        t.preventDefault(), o.forEach((s) => this.insertImageFile(s));
+        t.preventDefault(), this.queueFiles(o);
         return;
       }
       t.preventDefault();
-      const i = e.getData("text/html"), n = e.getData("text/plain");
-      if (this.commitHistory(), i) document.execCommand("insertHTML", !1, x(i));
+      const i = e.getData("text/html"), a = e.getData("text/plain");
+      if (this.commitHistory(), i) document.execCommand("insertHTML", !1, w(i));
       else {
-        const s = n.split(/\n{2,}/).map((a) => `<p>${L(a).replaceAll(`
+        const s = a.split(/\n{2,}/).map((n) => `<p>${q(n).replaceAll(`
 `, "<br>")}</p>`).join("");
         document.execCommand("insertHTML", !1, s || "<p><br></p>");
       }
       this.afterCommand();
     },
     onDrop(t) {
-      this.dragover = !1, [...t.dataTransfer.files].filter((e) => e.type.startsWith("image/")).forEach((e) => this.insertImageFile(e));
+      this.dragover = !1;
+      const e = [...t.dataTransfer.files].filter((o) => o.type.startsWith("image/"));
+      e.length && this.queueFiles(e);
     },
     onCanvasClick(t) {
       const e = t.target.closest(".folio-tick");
@@ -1217,58 +1248,120 @@ function jt() {
     onStageMove(t) {
       if (this.dragging || this.source || this.config.readonly || !this.featureOn("slash") || t.target.closest(".folio-affordance")) return;
       const e = [...this.canvas.children].find((i) => {
-        const n = i.getBoundingClientRect();
-        return t.clientY >= n.top - 4 && t.clientY <= n.bottom + 4;
+        const a = i.getBoundingClientRect();
+        return t.clientY >= a.top - 4 && t.clientY <= a.bottom + 4;
       });
       if (!e) {
         this.handle.show = !1;
         return;
       }
-      b(this).block = e;
+      h(this).block = e;
       const o = this.$refs.stage.getBoundingClientRect();
       this.handle.y = e.getBoundingClientRect().top - o.top, this.handle.show = !0;
     },
     insertBelow() {
-      const t = b(this).block;
+      const t = h(this).block;
       if (!t) return;
       const e = document.createElement("p");
-      e.textContent = "/", t.after(e), this.canvas.focus(), p(e, !0), this.touchSlash(), this.sync();
+      e.textContent = "/", t.after(e), this.canvas.focus(), f(e, !0), this.touchSlash(), this.sync();
     },
     startDrag() {
-      const t = b(this).block;
+      const t = h(this).block;
       if (!t) return;
       this.dragging = !0, this.commitHistory();
       const e = (i) => {
-        const n = [...this.canvas.children].find((r) => {
+        const a = [...this.canvas.children].find((r) => {
           if (r === t) return !1;
           const l = r.getBoundingClientRect();
           return i.clientY >= l.top && i.clientY <= l.bottom;
         });
-        if (!n) return;
-        b(this).target = n;
-        const s = n.getBoundingClientRect(), a = this.$refs.stage.getBoundingClientRect();
-        b(this).before = i.clientY < s.top + s.height / 2, this.dropLine = (b(this).before ? s.top : s.bottom) - a.top;
+        if (!a) return;
+        h(this).target = a;
+        const s = a.getBoundingClientRect(), n = this.$refs.stage.getBoundingClientRect();
+        h(this).before = i.clientY < s.top + s.height / 2, this.dropLine = (h(this).before ? s.top : s.bottom) - n.top;
       }, o = () => {
         window.removeEventListener("pointermove", e), window.removeEventListener("pointerup", o);
-        const i = b(this).target;
-        i && i !== t && i.parentElement === this.canvas && (i[b(this).before ? "before" : "after"](t), this.afterCommand()), this.dragging = !1, this.handle.show = !1;
+        const i = h(this).target;
+        i && i !== t && i.parentElement === this.canvas && (i[h(this).before ? "before" : "after"](t), this.afterCommand()), this.dragging = !1, this.handle.show = !1;
       };
       window.addEventListener("pointermove", e), window.addEventListener("pointerup", o);
     },
     onFile(t) {
-      var o;
-      const e = (o = t.target.files) == null ? void 0 : o[0];
-      t.target.value = "", e && (b(this).file = e, this.image.name = e.name);
+      const e = [...t.target.files || []];
+      if (t.target.value = "", !!e.length) {
+        if (e.length === 1 && this.pop.name === "image" && !this.image.batchTotal) {
+          h(this).file = e[0], this.image.name = e[0].name;
+          return;
+        }
+        this.queueFiles(e);
+      }
     },
-    async insertImageFile(t) {
-      const e = await this.upload(t);
-      e && (this.commitHistory(), k(this.canvas, V({ src: e, alt: t.name.replace(/\.[^.]+$/, "") })), this.afterCommand());
+    async queueFiles(t) {
+      const e = [];
+      for (const i of t) {
+        const a = await this.upload(i);
+        a && e.push({ src: a, name: i.name });
+      }
+      if (!e.length) return;
+      const o = h(this);
+      o.queue = e, o.accepted = [], o.layout = "grid", o.lightbox = !1, this.promptQueued();
+    },
+    promptQueued() {
+      var s;
+      const t = h(this), e = t.queue || [], o = e[0];
+      if (!o) {
+        this.flushQueued();
+        return;
+      }
+      const i = ((s = t.accepted) == null ? void 0 : s.length) || 0, a = e.length + i;
+      this.image = {
+        src: o.src,
+        alt: "",
+        decorative: !1,
+        width: "100",
+        align: "center",
+        name: o.name,
+        existing: !1,
+        gallery: a > 1,
+        layout: t.layout === "slider" ? "slider" : "grid",
+        lightbox: !!t.lightbox,
+        batchIndex: i + 1,
+        batchTotal: a
+      }, h(this).file = null, this.error = "", this.openPop("image");
+    },
+    skipQueued() {
+      var e, o;
+      const t = h(this);
+      (e = t.queue) == null || e.shift(), (o = t.queue) != null && o.length ? this.promptQueued() : this.flushQueued();
+    },
+    flushQueued() {
+      const t = h(this), e = t.accepted || [], o = t.layout === "slider" ? "slider" : "grid", i = !!t.lightbox;
+      if (t.queue = [], t.accepted = [], this.pop.name = null, !!e.length) {
+        if (this.restoreSelection(), this.commitHistory(), e.length === 1) {
+          const a = e[0], s = g(this.canvas, B({
+            src: a.src,
+            alt: a.alt,
+            decorative: a.decorative,
+            width: this.image.width,
+            align: this.image.align
+          }));
+          s && (s.dataset.align = this.image.align || "center");
+        } else {
+          const a = e.map((s) => B({
+            src: s.src,
+            alt: s.alt,
+            decorative: s.decorative
+          })).join("");
+          g(this.canvas, At(a, { layout: o, lightbox: i }));
+        }
+        this.afterCommand();
+      }
     },
     async upload(t) {
       if (!t.type.startsWith("image/"))
         return this.fail(this.t("notImage")), null;
       if (!this.config.uploadUrl)
-        return t.size > 15e5 ? (this.fail(this.t("tooHeavy")), null) : Jt(t);
+        return t.size > 15e5 ? (this.fail(this.t("tooHeavy")), null) : ie(t);
       const e = new FormData();
       e.append(this.config.uploadField || "file", t);
       const o = { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" };
@@ -1287,7 +1380,7 @@ function jt() {
     },
     openPop(t) {
       this.saveSelection();
-      const e = (this.$refs.toolbar || this.$refs.shell).getBoundingClientRect(), o = N(e.left + 12, e.bottom + 8, 360, 280);
+      const e = (this.$refs.toolbar || this.$refs.shell).getBoundingClientRect(), o = V(e.left + 12, e.bottom + 8, 360, 280);
       this.pop = { name: t, x: o.x, y: o.y }, this._ignoreOutside = !0, setTimeout(() => {
         this._ignoreOutside = !1;
       }, 0);
@@ -1302,109 +1395,134 @@ function jt() {
       }, this.openPop("link");
     },
     confirmLink() {
-      const t = Yt(this.link.href);
+      const t = oe(this.link.href);
       if (!t) {
         this.fail(this.t("badUrl"));
         return;
       }
-      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), kt(t, this.link.blank), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), Tt(t, this.link.blank), this.pop.name = null, this.afterCommand();
     },
     removeLink() {
-      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), g(this.canvas, "unlink"), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), k(this.canvas, "unlink"), this.pop.name = null, this.afterCommand();
     },
     openImage(t) {
-      var i;
-      const e = (i = t == null ? void 0 : t.querySelector) == null ? void 0 : i.call(t, "img"), o = (e == null ? void 0 : e.getAttribute("src")) || "";
+      var n, r, l, u;
+      if ((n = h(this).queue) != null && n.length) return;
+      const e = (r = t == null ? void 0 : t.querySelector) == null ? void 0 : r.call(t, "img"), o = (e == null ? void 0 : e.getAttribute("src")) || "", i = (l = t == null ? void 0 : t.closest) == null ? void 0 : l.call(t, ".gallery"), a = (e == null ? void 0 : e.getAttribute("data-decorative")) === "true", s = ((u = e == null ? void 0 : e.style) == null ? void 0 : u.width) || "";
       this.image = {
         src: o.startsWith("data:") ? "" : o,
-        alt: (e == null ? void 0 : e.alt) || "",
-        width: ((e == null ? void 0 : e.getAttribute("width")) || "100").replace("%", ""),
+        alt: a ? "" : (e == null ? void 0 : e.getAttribute("alt")) || "",
+        width: (s || (e == null ? void 0 : e.getAttribute("width")) || "100").replace("%", ""),
         align: (t == null ? void 0 : t.dataset.align) || "center",
         name: "",
-        existing: !!e
-      }, b(this).file = null, this.openPop("image");
+        existing: !!e,
+        decorative: a,
+        gallery: !!i,
+        layout: (i == null ? void 0 : i.dataset.layout) === "slider" ? "slider" : "grid",
+        lightbox: (i == null ? void 0 : i.getAttribute("data-lightbox")) === "true",
+        batchIndex: 0,
+        batchTotal: 0
+      }, h(this).file = null, this.openPop("image");
+    },
+    describedImage() {
+      const t = !!this.image.decorative, e = t ? "" : this.image.alt.trim();
+      return !t && e === "" ? (this.fail(this.t("altRequired")), null) : (this.error = "", { decorative: t, alt: e });
     },
     async confirmImage() {
-      const t = b(this).file;
-      let e = this.image.src.trim();
-      t && (e = await this.upload(t) || "");
-      const o = this.canvas.querySelector("figure.folio-figure.is-selected");
-      if (!o && !e) {
+      var s;
+      const t = h(this);
+      if ((s = t.queue) != null && s.length) {
+        const n = this.describedImage();
+        if (!n) return;
+        t.layout = this.image.layout === "slider" ? "slider" : "grid", t.lightbox = !!this.image.lightbox, t.accepted.push({ src: this.image.src, alt: n.alt, decorative: n.decorative }), t.queue.shift(), t.queue.length ? this.promptQueued() : this.flushQueued();
+        return;
+      }
+      const e = this.describedImage();
+      if (!e) return;
+      const o = t.file;
+      let i = this.image.src.trim();
+      o && (i = await this.upload(o) || "");
+      const a = this.canvas.querySelector("figure.folio-figure.is-selected");
+      if (!a && !i) {
         this.fail(this.t("badUrl"));
         return;
       }
-      if (e && !e.startsWith("data:image/") && !/^(https?:\/\/|\/)/.test(e)) {
+      if (i && !i.startsWith("data:image/") && !/^(https?:\/\/|\/)/.test(i)) {
         this.fail(this.t("badUrl"));
         return;
       }
-      if (this.restoreSelection(), this.commitHistory(), o) {
-        const i = o.querySelector("img");
-        e && i && (i.src = e), o.dataset.align = this.image.align || "center", i && (i.alt = this.image.alt || "", this.image.width && (i.style.width = `${this.image.width}%`));
+      if (this.restoreSelection(), this.commitHistory(), a) {
+        const n = a.querySelector("img");
+        i && n && (n.src = i), a.closest(".gallery") || (a.dataset.align = this.image.align || "center"), n && (n.alt = e.alt, e.decorative ? n.setAttribute("data-decorative", "true") : n.removeAttribute("data-decorative"), !a.closest(".gallery") && this.image.width && (n.style.width = `${this.image.width}%`));
+        const r = a.closest(".gallery");
+        r && (r.dataset.layout = this.image.layout === "slider" ? "slider" : "grid", this.image.lightbox ? r.setAttribute("data-lightbox", "true") : r.removeAttribute("data-lightbox"));
       } else {
-        const i = k(this.canvas, V({
-          src: e,
-          alt: this.image.alt,
-          width: this.image.width
+        const n = g(this.canvas, B({
+          src: i,
+          alt: e.alt,
+          decorative: e.decorative,
+          width: this.image.width,
+          align: this.image.align
         }));
-        i && (i.dataset.align = this.image.align || "center");
+        n && (n.dataset.align = this.image.align || "center");
       }
-      b(this).file = null, this.pop.name = null, this.afterCommand();
+      t.file = null, this.pop.name = null, this.afterCommand();
     },
     deleteFigure() {
-      this.commitHistory(), xt(this.canvas), this.pop.name = null, this.afterCommand();
+      this.commitHistory(), Lt(this.canvas), this.pop.name = null, this.afterCommand();
     },
     openVideo() {
       this.video = { url: "" }, this.openPop("video");
     },
     confirmVideo() {
-      const t = Lt(this.video.url);
+      const t = _t(this.video.url);
       if (!t) {
         this.fail(this.t("badVideo"));
         return;
       }
-      this.restoreSelection(), this.commitHistory(), k(this.canvas, yt(t)), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), g(this.canvas, Mt(t)), this.pop.name = null, this.afterCommand();
     },
     applyColor(t) {
-      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), g(this.canvas, "color", t), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), k(this.canvas, "color", t), this.pop.name = null, this.afterCommand();
     },
     applyHighlight(t) {
-      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), g(this.canvas, "highlight", t), this.pop.name = null, this.afterCommand();
+      this.restoreSelection(), this.commitHistory(), this.canvas.focus(), k(this.canvas, "highlight", t), this.pop.name = null, this.afterCommand();
     },
     setTone(t) {
-      this.commitHistory(), g(this.canvas, "tone", t), this.afterCommand();
+      this.commitHistory(), k(this.canvas, "tone", t), this.afterCommand();
     },
     setLang(t) {
-      this.commitHistory(), g(this.canvas, "lang", t.target.value), this.afterCommand();
+      this.commitHistory(), k(this.canvas, "lang", t.target.value), this.afterCommand();
     },
     table(t) {
-      this.commitHistory(), wt(this.canvas, t), this.afterCommand();
+      this.commitHistory(), Ht(this.canvas, t), this.afterCommand();
     },
     toggleSource() {
       if (!this.source) {
-        this.sourceText = at(this.canvas.innerHTML), this.source = !0, this.bubble.show = !1, this.$nextTick(() => {
+        this.sourceText = dt(this.canvas.innerHTML), this.source = !0, this.bubble.show = !1, this.$nextTick(() => {
           var t;
           return (t = this.$refs.source) == null ? void 0 : t.focus();
         });
         return;
       }
-      this.commitHistory(), this.canvas.innerHTML = x(this.sourceText) || "", w(this.canvas), this.source = !1, this.afterCommand();
+      this.commitHistory(), this.canvas.innerHTML = w(this.sourceText) || "", T(this.canvas), this.source = !1, this.afterCommand();
     },
     toggleTheme() {
       this._themeLock = !0, this.dark = !this.dark;
     },
     applySlash(t) {
       if (!t) return;
-      const e = b(this).slashBlock || M(this.canvas);
+      const e = h(this).slashBlock || L(this.canvas);
       if (this.slash.open = !1, this._ignoreOutside = !0, this._applying = !0, setTimeout(() => {
         this._ignoreOutside = !1;
-      }, 0), e && /^\/[^\n]*$/.test(e.textContent.replace(/\u00a0/g, " ")) && (e.innerHTML = "<br>", p(e)), t.id === "image" || t.id === "video") {
+      }, 0), e && /^\/[^\n]*$/.test(e.textContent.replace(/\u00a0/g, " ")) && (e.innerHTML = "<br>", f(e)), t.id === "image" || t.id === "video") {
         this._applying = !1, t.id === "image" ? this.openImage() : this.openVideo();
         return;
       }
-      this.commitHistory(), g(this.canvas, t.id), this._applying = !1, this.slash.open = !1, this.afterCommand();
+      this.commitHistory(), k(this.canvas, t.id), this._applying = !1, this.slash.open = !1, this.afterCommand();
     },
     applyMention(t) {
-      t && (this.mention.open = !1, this.commitHistory(), vt(t), this.afterCommand());
+      t && (this.mention.open = !1, this.commitHistory(), St(t), this.afterCommand());
     },
     moveMenu(t, e) {
       const i = (t === "slash" ? this.slashItems : this.mentionItems).length - 1;
@@ -1415,7 +1533,7 @@ function jt() {
         this.slash.open = !1;
         return;
       }
-      const t = M(this.canvas);
+      const t = L(this.canvas);
       if (!t || t.tagName !== "P" || t.closest("pre, table")) {
         this.slash.open = !1;
         return;
@@ -1425,24 +1543,24 @@ function jt() {
         this.slash.open = !1;
         return;
       }
-      b(this).slashBlock = t;
-      const o = _() || t.getBoundingClientRect(), i = N(o.left, o.bottom + 6, 292, 320);
+      h(this).slashBlock = t;
+      const o = U() || t.getBoundingClientRect(), i = V(o.left, o.bottom + 6, 292, 320);
       this.slash.query = e[1].trim().toLowerCase(), this.slash.index = 0, this.slash.x = i.x, this.slash.y = i.y, this.slash.open = !0;
     },
     touchMention() {
-      var n;
-      const t = this.config.mentions || [], e = Ct();
-      if (!t.length || e === null || (n = M(this.canvas)) != null && n.closest("pre")) {
+      var a;
+      const t = this.config.mentions || [], e = Et();
+      if (!t.length || e === null || (a = L(this.canvas)) != null && a.closest("pre")) {
         this.mention.open = !1;
         return;
       }
-      const o = _();
+      const o = U();
       if (!o) return;
-      const i = N(o.left, o.bottom + 6, 292, 240);
+      const i = V(o.left, o.bottom + 6, 292, 240);
       this.mention.query = e, this.mention.index = 0, this.mention.x = i.x, this.mention.y = i.y, this.mention.open = this.mentionItems.length > 0;
     },
     refreshState() {
-      const t = At(this.canvas);
+      const t = Ot(this.canvas);
       if (!t.inside) {
         this.bubble.show = !1;
         return;
@@ -1468,7 +1586,7 @@ function jt() {
         callout: t.callout || "",
         lang: t.lang || "text"
       };
-      const e = !t.collapsed && t.text.trim() && !t.code && !this.pop.name && !this.slash.open ? _() : null;
+      const e = !t.collapsed && t.text.trim() && !t.code && !this.pop.name && !this.slash.open ? U() : null;
       if (!e) {
         this.bubble.show = !1;
         return;
@@ -1481,7 +1599,7 @@ function jt() {
       };
     },
     setHTML(t) {
-      this.commitHistory(), this.canvas.innerHTML = x(t) || "", w(this.canvas), this.afterCommand();
+      this.commitHistory(), this.canvas.innerHTML = w(t) || "", T(this.canvas), this.afterCommand();
     },
     commitHistory() {
       clearTimeout(this._timer);
@@ -1489,36 +1607,38 @@ function jt() {
       this.history.at(-1) !== t && (this.history.push(t), this.history.length > 150 && this.history.shift(), this.future = []);
     },
     undo() {
-      clearTimeout(this._timer), this.commitHistory(), !(this.history.length < 2) && (this.future.push(this.history.pop()), this.canvas.innerHTML = this.history.at(-1), p(this.canvas, !0), this.sync(), this.refreshState());
+      clearTimeout(this._timer), this.commitHistory(), !(this.history.length < 2) && (this.future.push(this.history.pop()), this.canvas.innerHTML = this.history.at(-1), f(this.canvas, !0), this.sync(), this.refreshState());
     },
     redo() {
       if (clearTimeout(this._timer), !this.future.length) return;
       const t = this.future.pop();
-      this.history.push(t), this.canvas.innerHTML = t, p(this.canvas, !0), this.sync(), this.refreshState();
+      this.history.push(t), this.canvas.innerHTML = t, f(this.canvas, !0), this.sync(), this.refreshState();
     },
     afterCommand() {
-      z(this.canvas), this.commitHistory(), this.sync(), this.refreshState();
+      Y(this.canvas), this.commitHistory(), this.sync(), this.refreshState();
     },
     sync() {
       var i;
-      const t = x(this.canvas.innerHTML);
+      const t = w(this.canvas.innerHTML);
       this.input && (this.input.value = t);
       const e = this.canvas.innerText.replace(/\u00a0/g, " ").trim();
       this.words = e ? e.split(/\s+/).length : 0, this.chars = [...e].length, this.minutes = this.words ? Math.max(1, Math.round(this.words / 220)) : 0;
       const o = Number(this.config.maxLength || 0);
-      this.over = o > 0 && this.chars > o, (i = this.input) == null || i.setCustomValidity(this.over ? this.t("tooLong") : ""), this.canvas.classList.toggle("is-empty", ft(this.canvas)), this._booted && this.$root.dispatchEvent(new CustomEvent("folio:change", {
+      this.over = o > 0 && this.chars > o, (i = this.input) == null || i.setCustomValidity(this.over ? this.t("tooLong") : ""), this.canvas.classList.toggle("is-empty", kt(this.canvas)), this._booted && this.$root.dispatchEvent(new CustomEvent("folio:change", {
         bubbles: !0,
         detail: { html: t, text: e, words: this.words, characters: this.chars }
       }));
     },
     saveSelection() {
-      this._range = Mt(this.canvas);
+      this._range = $t(this.canvas);
     },
     restoreSelection() {
-      Tt(this._range);
+      qt(this._range);
     },
     closeTransient() {
-      this.blockMenu = !1, this.pop.name = null, this.slash.open = !1, this.mention.open = !1, this.shortcuts = !1;
+      var e;
+      const t = ((e = h(this).queue) == null ? void 0 : e.length) || 0;
+      this.blockMenu = !1, this.pop.name = null, this.slash.open = !1, this.mention.open = !1, this.shortcuts = !1, t && (h(this).queue = [], this.flushQueued());
     },
     fail(t) {
       this.error = t, clearTimeout(this._errorTimer), this._errorTimer = setTimeout(() => {
@@ -1527,20 +1647,74 @@ function jt() {
     }
   };
 }
-function Qt(t) {
-  return Array.isArray(t.features) && t.features.length ? t.features : t.toolbar === "minimal" ? zt : t.toolbar === "standard" ? Kt : ["*"];
+function ee(t) {
+  return Array.isArray(t.features) && t.features.length ? t.features : t.toolbar === "minimal" ? Xt : t.toolbar === "standard" ? Zt : ["*"];
 }
-function Yt(t) {
+function oe(t) {
   const e = (t || "").trim();
   return !e || /^(javascript|data|vbscript):/i.test(e) ? null : /^(https?:|mailto:|#|\/|\.\.\/|\.\/|\?)/i.test(e) ? e : /^[\w.-]+\.[a-z]{2,}(?:[/:?#].*)?$/i.test(e) ? `https://${e}` : null;
 }
-function Jt(t) {
+function ie(t) {
   return new Promise((e, o) => {
     const i = new FileReader();
     i.onload = () => e(String(i.result || "")), i.onerror = () => o(i.error), i.readAsDataURL(t);
   });
 }
-function Xt() {
+const tt = () => (document.documentElement.lang || "").toLowerCase().startsWith("en") ? { close: "Close", prev: "Previous photo", next: "Next photo" } : { close: "Fermer", prev: "Photo précédente", next: "Photo suivante" };
+let m, v = [], C = 0;
+function ae() {
+  if (m) return m;
+  const t = tt();
+  return m = document.createElement("dialog"), m.className = "folio-lightbox", m.innerHTML = `<button type="button" class="folio-lightbox-nav is-prev" data-dir="-1" aria-label="${t.prev}"></button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="folio-lightbox-nav is-next" data-dir="1" aria-label="${t.next}"></button><button type="button" class="folio-lightbox-close" data-close aria-label="${t.close}"></button>`, m.addEventListener("click", (e) => {
+    var i;
+    if (e.target === m || e.target.closest("[data-close]")) {
+      m.close();
+      return;
+    }
+    const o = (i = e.target.closest("[data-dir]")) == null ? void 0 : i.dataset.dir;
+    o && H(C + Number(o));
+  }), m.addEventListener("keydown", (e) => {
+    e.key === "ArrowRight" && H(C + 1), e.key === "ArrowLeft" && H(C - 1);
+  }), document.body.append(m), m;
+}
+function H(t) {
+  if (!v.length) return;
+  C = (t + v.length) % v.length;
+  const e = v[C].querySelector("img"), o = v[C].querySelector("figcaption"), i = m.querySelector("img"), a = m.querySelector("figcaption");
+  i.src = (e == null ? void 0 : e.getAttribute("src")) || "", i.alt = (e == null ? void 0 : e.getAttribute("alt")) || "";
+  const s = (o == null ? void 0 : o.textContent.trim()) || "";
+  a.textContent = s, a.hidden = s === "", m.querySelectorAll("[data-dir]").forEach((n) => {
+    n.hidden = v.length < 2;
+  });
+}
+function se(t, e) {
+  v = [...t.querySelectorAll(":scope > figure")];
+  const o = v.findIndex((a) => a.contains(e)), i = ae();
+  H(o < 0 ? 0 : o), i.open || i.showModal();
+}
+function ne(t) {
+  var i;
+  if ((i = t.parentElement) != null && i.classList.contains("folio-gallery-frame")) return;
+  const e = document.createElement("div");
+  e.className = "folio-gallery-frame";
+  const o = tt();
+  t.before(e), e.append(t);
+  for (const [a, s, n] of [[-1, "is-prev", o.prev], [1, "is-next", o.next]]) {
+    const r = document.createElement("button");
+    r.type = "button", r.className = `folio-gallery-nav ${s}`, r.setAttribute("aria-label", n), r.addEventListener("click", () => {
+      t.scrollBy({ left: t.clientWidth * a, behavior: "smooth" });
+    }), e.append(r);
+  }
+}
+function re(t = document) {
+  t.querySelectorAll(".gallery").forEach((e) => {
+    e.closest(".folio-canvas") || e.dataset.folioGallery !== "1" && (e.dataset.folioGallery = "1", e.dataset.layout === "slider" && ne(e), e.dataset.lightbox === "true" && e.addEventListener("click", (o) => {
+      const i = o.target.closest("img");
+      !i || !e.contains(i) || (o.preventDefault(), se(e, i));
+    }));
+  });
+}
+function le() {
   return `
 <div class="folio-shell" x-ref="shell" :class="{ dark: dark, 'is-fullscreen': fullscreen, 'is-over': over, 'is-dragover': dragover }" @dragover.prevent="dragover = true" @dragleave.prevent="dragover = false" @drop.prevent="onDrop($event)">
   <div class="folio-toolbar" x-ref="toolbar" role="toolbar" :aria-label="t('toolbar')" x-show="!config.readonly" @mousedown="keepSelection($event)">
@@ -1646,10 +1820,11 @@ function Xt() {
       <button type="button" class="folio-text-btn" x-show="config.themeToggle !== false" @click="toggleTheme()" :aria-label="t('theme')"><span x-html="icon(dark ? 'sun' : 'moon')"></span></button>
     </p>
   </footer>
-  <input class="folio-file" x-ref="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" @change="onFile($event)">
+  <input class="folio-file" x-ref="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" multiple @change="onFile($event)">
 </div>
 <template x-teleport="body">
-  <div class="folio-bubble" x-show="bubble.show" x-cloak :class="{ flip: bubble.flip }" :style="'left:' + bubble.x + 'px;top:' + bubble.y + 'px'" @mousedown.prevent>
+  <div x-show="bubble.show" x-cloak>
+  <div class="folio-bubble" :class="{ flip: bubble.flip }" :style="'left:' + bubble.x + 'px;top:' + bubble.y + 'px'" @mousedown.prevent>
     <button type="button" class="folio-btn" @click="run('bold')" :aria-pressed="!!active.bold" :aria-label="t('bold')"><span x-html="icon('bold')"></span></button>
     <button type="button" class="folio-btn" @click="run('italic')" :aria-pressed="!!active.italic" :aria-label="t('italic')"><span x-html="icon('italic')"></span></button>
     <button type="button" class="folio-btn" @click="run('underline')" :aria-pressed="!!active.underline" :aria-label="t('underline')"><span x-html="icon('underline')"></span></button>
@@ -1692,21 +1867,36 @@ function Xt() {
 </template>
 <template x-teleport="body">
   <div class="folio-pop" x-show="pop.name === 'image'" x-cloak :class="{ dark: dark }" :style="'left:' + pop.x + 'px;top:' + pop.y + 'px'">
-    <label class="folio-field"><span x-text="t('imageUrl')"></span><input type="url" x-model="image.src"></label>
-    <div class="folio-inline-actions">
+    <p class="folio-progress" x-show="image.batchTotal > 1" x-text="t('galleryProgress').replace('{n}', image.batchIndex).replace('{total}', image.batchTotal)"></p>
+    <label class="folio-field" x-show="!image.batchTotal"><span x-text="t('imageUrl')"></span><input type="url" x-model="image.src"></label>
+    <div class="folio-inline-actions" x-show="!image.batchTotal">
       <button type="button" class="folio-ghost" @click="$refs.file.click()" x-text="t('upload')"></button>
       <span class="folio-file-name" x-show="image.name" x-text="image.name"></span>
     </div>
-    <label class="folio-field"><span x-text="t('imageAlt')"></span><input type="text" x-model="image.alt"></label>
-    <label class="folio-field"><span x-text="t('imageWidth')"></span><input type="range" min="30" max="100" step="5" x-model="image.width"></label>
-    <div class="folio-inline-actions" style="margin-bottom:10px">
+    <p class="folio-file-name" x-show="image.batchTotal" x-text="image.name"></p>
+    <label class="folio-field"><span x-text="t('imageAlt')"></span><input type="text" x-model="image.alt" :disabled="image.decorative" @keydown.enter.prevent="confirmImage()"></label>
+    <label class="folio-check"><input type="checkbox" x-model="image.decorative"><span x-text="t('imageDecorative')"></span></label>
+    <p class="folio-hint" x-show="image.decorative" x-text="t('imageDecorativeHint')"></p>
+    <div x-show="image.gallery">
+      <div class="folio-field">
+        <span x-text="t('galleryLayout')"></span>
+        <div class="folio-inline-actions">
+          <button type="button" class="folio-ghost" @click="image.layout = 'grid'" :aria-pressed="image.layout === 'grid'" x-text="t('galleryGrid')"></button>
+          <button type="button" class="folio-ghost" @click="image.layout = 'slider'" :aria-pressed="image.layout === 'slider'" x-text="t('gallerySlider')"></button>
+        </div>
+      </div>
+      <label class="folio-check"><input type="checkbox" x-model="image.lightbox"><span x-text="t('galleryLightbox')"></span></label>
+    </div>
+    <label class="folio-field" x-show="!image.gallery"><span x-text="t('imageWidth')"></span><input type="range" min="30" max="100" step="5" x-model="image.width"></label>
+    <div class="folio-inline-actions" x-show="!image.gallery" style="margin-bottom:10px">
       <button type="button" class="folio-btn" @click="image.align = 'left'" :aria-pressed="image.align === 'left'" :aria-label="t('alignLeft')"><span x-html="icon('alignLeft')"></span></button>
       <button type="button" class="folio-btn" @click="image.align = 'center'" :aria-pressed="image.align === 'center'" :aria-label="t('alignCenter')"><span x-html="icon('alignCenter')"></span></button>
       <button type="button" class="folio-btn" @click="image.align = 'right'" :aria-pressed="image.align === 'right'" :aria-label="t('alignRight')"><span x-html="icon('alignRight')"></span></button>
     </div>
     <div class="folio-actions">
       <button type="button" class="folio-primary" @click="confirmImage()" x-text="t('apply')"></button>
-      <button type="button" class="folio-ghost" x-show="active.figure" @click="deleteFigure()" x-text="t('delete')"></button>
+      <button type="button" class="folio-ghost" x-show="image.batchTotal > 1" @click="skipQueued()" x-text="t('gallerySkip')"></button>
+      <button type="button" class="folio-ghost" x-show="active.figure && !image.batchTotal" @click="deleteFigure()" x-text="t('delete')"></button>
     </div>
   </div>
 </template>
@@ -1745,40 +1935,46 @@ function Xt() {
 </template>
 `;
 }
-const te = "1.0.0";
-function Gt(t) {
+const he = "1.0.0";
+function ce(t) {
   if (t.querySelector(".folio-shell")) return;
   const e = t.querySelector("textarea");
   if (!e) return;
   const o = document.createElement("div");
-  o.innerHTML = Xt();
+  o.innerHTML = le();
   const i = o.querySelector(".folio-shell");
   for (e.classList.add("folio-sync"), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, i.prepend(e); o.firstChild; ) t.append(o.firstChild);
   t.setAttribute("x-data", "folioEditor()"), t.dataset.folioReady = "1";
 }
-function Y(t = document) {
-  t.querySelectorAll("[data-folio-root]:not([data-folio-ready])").forEach(Gt);
+function et(t = document) {
+  t.querySelectorAll("[data-folio-root]:not([data-folio-ready])").forEach(ce);
 }
-let T = !1;
-function Zt(t = window.Alpine) {
-  !t || T || (T = !0, t.data("folioEditor", jt));
+let S = !1;
+function ue(t = window.Alpine) {
+  !t || S || (S = !0, t.data("folioEditor", te));
 }
-function J(t) {
-  window.Alpine && (Zt(), Y(), t && document.querySelectorAll("[data-folio-root]").forEach((e) => {
+function ot(t) {
+  window.Alpine && (ue(), et(), t && document.querySelectorAll("[data-folio-root]").forEach((e) => {
     e._x_dataStack || window.Alpine.initTree(e);
   }));
 }
-document.addEventListener("alpine:init", () => J(!1));
+document.addEventListener("alpine:init", () => ot(!1));
 queueMicrotask(() => {
-  window.Alpine && !T && J(!0);
+  window.Alpine && !S && ot(!0);
 });
-function X() {
-  !window.Alpine || !T || (Y(), document.querySelectorAll("[data-folio-root]").forEach((t) => {
+function it() {
+  !window.Alpine || !S || (et(), document.querySelectorAll("[data-folio-root]").forEach((t) => {
     t._x_dataStack || window.Alpine.initTree(t);
   }));
 }
-document.addEventListener("turbo:load", X);
-document.addEventListener("turbo:render", X);
+document.addEventListener("turbo:load", it);
+document.addEventListener("turbo:render", it);
+function E() {
+  re(document);
+}
+document.addEventListener("folio:change", () => queueMicrotask(E));
+document.addEventListener("turbo:load", E);
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", E) : E();
 document.addEventListener("selectionchange", () => {
   document.querySelectorAll("[data-folio-ready]").forEach((t) => {
     var e, o, i;
@@ -1786,8 +1982,8 @@ document.addEventListener("selectionchange", () => {
   });
 });
 export {
-  Y as boot,
-  Zt as register,
-  x as sanitize,
-  te as version
+  et as boot,
+  ue as register,
+  w as sanitize,
+  he as version
 };

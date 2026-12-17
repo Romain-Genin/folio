@@ -78,7 +78,7 @@ L’événement `folio:change` remonte avec `{ html, text, words, characters }`.
 - Titres, gras, italique, souligné, barré, code, indice, exposant
 - Couleur, surlignage, alignement, citation, encadré
 - Listes à puces, numérotées et à cocher
-- Liens, images, légendes, vidéos YouTube et Vimeo
+- Liens, images, galeries, légendes, vidéos YouTube et Vimeo
 - Tableaux : lignes, colonnes, en-tête
 - Raccourcis Markdown (`#`, `-`, `1.`, `>`, ` ``` `), mentions `@`
 - Menu `/`, menu flottant, glisser-déposer des blocs
@@ -115,6 +115,19 @@ public function upload(Request $request): JsonResponse
 ```
 
 Ajoutez la vérification CSRF du projet avant d’enregistrer le fichier. Le jeton configuré dans `csrf_token` est envoyé dans l’en-tête `X-CSRF-TOKEN`.
+
+Le texte alternatif est obligatoire. La case « Image décorative » le vide exprès (`alt=""` et `data-decorative="true"`) : l’image n’apporte rien au texte, et un lecteur d’écran l’ignore. Sans cette case, une description oubliée et une image décorative seraient identiques.
+
+Plusieurs fichiers d’un coup (import, collage ou dépôt) forment un seul bloc. Une seule photo reste une figure.
+
+```html
+<div class="gallery" data-layout="grid">
+  <figure class="folio-figure" data-align="center"><img src="/uploads/a.jpg" alt="Le tombant"><figcaption></figcaption></figure>
+  <figure class="folio-figure" data-align="center"><img src="/uploads/b.jpg" alt="" data-decorative="true"><figcaption></figcaption></figure>
+</div>
+```
+
+`data-layout="slider"` aligne les photos en défilement horizontal. `data-lightbox="true"` ouvre la photo en grand au clic sur la page publiée. Dans l’éditeur, le clic règle la photo. La grille et le défilement sont dans la feuille de style ; les flèches et la fenêtre demandent `folio-editor.js` sur la page qui affiche le HTML.
 
 ## Options du type
 

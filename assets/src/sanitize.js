@@ -59,7 +59,8 @@ function sanitizeElement(element) {
     return
   }
 
-  if (tag === 'div' && element.parentElement?.tagName.toLowerCase() !== 'li') {
+  const gallery = tag === 'div' && (element.getAttribute('class') || '').split(/\s+/).includes('gallery')
+  if (tag === 'div' && !gallery && element.parentElement?.tagName.toLowerCase() !== 'li') {
     element = rename(element, 'p')
     tag = 'p'
   }
@@ -95,6 +96,9 @@ function filterAttributes(element, tag) {
     lang: element.getAttribute('data-lang'),
     mention: element.getAttribute('data-mention'),
     placeholder: element.getAttribute('data-placeholder'),
+    decorative: element.getAttribute('data-decorative'),
+    layout: element.getAttribute('data-layout'),
+    lightbox: element.getAttribute('data-lightbox'),
   }
   const className = element.getAttribute('class')
   const aria = element.getAttribute('aria-label')
@@ -120,7 +124,10 @@ function filterAttributes(element, tag) {
     const safe = cleanImageSrc(src)
     if (!safe) return
     element.setAttribute('src', safe)
-    element.setAttribute('alt', plain(alt, 300))
+    if (data.decorative === 'true') {
+      element.setAttribute('alt', '')
+      element.setAttribute('data-decorative', 'true')
+    } else element.setAttribute('alt', plain(alt, 300))
     for (const [name, value] of [['width', width], ['height', height]]) {
       if (value && /^\d{1,4}(%|px)?$/.test(value)) element.setAttribute(name, value)
     }
@@ -173,6 +180,15 @@ function filterAttributes(element, tag) {
 
   if (tag === 'table') element.setAttribute('class', 'folio-table')
 
+  if (tag === 'div' && (className || '').split(/\s+/).includes('gallery')) {
+    element.setAttribute('class', 'gallery')
+    element.setAttribute('data-layout', data.layout === 'slider' ? 'slider' : 'grid')
+    if (data.lightbox === 'true') element.setAttribute('data-lightbox', 'true')
+    ;[...element.childNodes].forEach((child) => {
+      if (!(child.nodeType === Node.ELEMENT_NODE && child.tagName === 'FIGURE' && child.querySelector('img'))) child.remove()
+    })
+  }
+
   if (tag === 'figure' && className === 'folio-figure') {
     element.setAttribute('class', 'folio-figure')
     if (['left', 'center', 'right'].includes(data.align)) element.setAttribute('data-align', data.align)
@@ -210,6 +226,7 @@ function filterAttributes(element, tag) {
 function shouldDrop(element, tag) {
   if (tag === 'a' && !element.hasAttribute('href')) return true
   if ((tag === 'img' || tag === 'iframe') && !element.hasAttribute('src')) return true
+  if (tag === 'div' && element.getAttribute('class') === 'gallery' && !element.querySelector('img')) return true
   if (tag === 'button' && element.getAttribute('class') !== 'folio-tick') return true
   return false
 }
